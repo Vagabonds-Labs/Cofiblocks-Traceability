@@ -26,6 +26,20 @@
 
 > **Alejandra Vargas (Ambassador Chapter Lead) needs to be told about a change from the SOW.** The SOW says every actor, farmers included, signs in with email and gets an invisible wallet. In practice, farmers use VoiceLedger's Telegram bot and our backend signs for them. The "A Farmer creates a batch" evidence will be a transaction signed by the farmer-agent wallet, with the `farmer_ref` in the event. It is best to tell her before handing in the evidence.
 
+**27 November meeting with VoiceLedger:**
+
+- **Cooperative farmer IDs.** We have the selected cooperative's list, but not yet the permission to use it: the cooperative is still signing the data agreement. The decision is expected within a few days and will be pushed at the 30 November meeting.
+  - **We build assuming the IDs will be allowed.** Nothing changes in the flow, for us or for VoiceLedger.
+  - **Fallback if they are not:** we give every farmer on the list an internal ID of our own (not the row number) and hand that list to VoiceLedger. When the cooperative IDs are allowed, we pair them on our side. The linking flow already works with it, because the facilitator picks the farmer from the list and the farmer never types an ID. The on-chain `farmer_ref` would then stay the internal ID, with the pairing kept off chain.
+  - VoiceLedger's W3C decentralized IDs came up as another option. They are not needed for the pilot.
+- **A single cooperative takes part in the pilot.** Which one is still to confirm. The seed keeps the three cooperatives, and only the participants we import change.
+- **Minimum data.** Only the minimum form is collected, as already planned.
+- **VoiceLedger's bot works end to end on their side** (demo on 27 November, running locally): language choice, linking with the one-time code, EUDR consent, the questionnaire and the confirmation of a delivery recorded by the cooperative. They also built the flow where the farmer records the delivery; the pilot uses the Collector-records, farmer-confirms flow, and `delivery.created` stays as the fallback.
+- **Consent:** pressing "1 – I agree" is enough, with no recorded or written consent. The bot will link to a document with the details. The cooperative approves the pilot's terms and conditions; the bot may have to say so, in the same flow.
+- **Questionnaire:** the bot can ask any number of questions and accept Telegram attachments (photos). We owe VoiceLedger the final list of questions.
+- **Hosting:** VoiceLedger plans to deploy the bot on Railway (about USD 30–50 a month) and is looking for cheaper options. CofiBlocks covers the cost if something goes wrong. VoiceLedger's payment is still in administrative processing. The integration needs both sides online, so our staging is no longer optional.
+- **The bot speaks slowly** on purpose, to keep the voice API cost down. It will be tested in the pilot.
+
 Each week ends with a **visual demo**, with real transactions on Stellar Testnet. The demo also covers what the SOW promises for that week.
 
 ---
@@ -55,7 +69,7 @@ Each week ends with a **visual demo**, with real transactions on Stellar Testnet
 - [x] Review findings R7 (refresh URL), R8 (signer check), R9 (delete with role) and R10 (per-account lock, in process).
 - [x] Cavos account creation + faucet checked with a real login (November 11): Cavos created the sponsored account and the faucet sent 10 XLM 31 seconds later. The Cavos login screens are now ours, translated, because Cavos's modal is English only.
 - [x] Database on Supabase (November 11): migrations and seed applied; RLS on every table and no table privileges for `anon`/`authenticated`, so the Data API exposes nothing.
-- [ ] Staging (postponed), together with R6 (cross-domain cookies).
+- [ ] Staging (postponed), together with R6 (cross-domain cookies). Now needed for the VoiceLedger integration (see the 27 November meeting).
 
 **Week 2 (started early, November 12; branch `semana-2`):**
 
@@ -344,6 +358,13 @@ What is already done is listed under [Status](#status). Still to do:
 - [x] Webhooks to VoiceLedger through an outbox with 24 h of retries: `delivery.proposed`, `delivery.proposal_closed`, `batch.updated` (on creation, reception and every later stage). The bot reads a farmer's batches with a signed `GET`.
 - [x] Test script `npm run batch:stages` (testnet): every stage with its role, the rejections, two documents, verification, CSV and webhooks.
 - Cavos signing: `signXdr` with our fee-bump, or `invokeContract` if `signXdr` fails.
+- **Integration with the real bot** (from the 27 November meeting):
+  - [ ] **Staging for the backend and the web app**, brought forward from "postponed": the bot cannot reach a local backend.
+  - [ ] Exchange the per-environment secrets and URLs privately: `VOICELEDGER_WEBHOOK_SECRET`, `VOICELEDGER_NOTIFY_URL` and `VOICELEDGER_NOTIFY_SECRET`.
+  - [ ] Import the selected cooperative's participants and export the list for the facilitator mode: `coop_code`, `farmer_id`, names and kebele, plus the facilitators' Telegram IDs. If the cooperative IDs are not allowed, use internal IDs (see the 27 November decisions).
+  - [ ] Align the consent with the bot: text, link to the details and version (`2026-11-v1` in `pilot.ts`). A single "I agree" must be sent as every declaration accepted.
+  - [ ] Send VoiceLedger the final questionnaire list.
+  - [ ] Joint test, once both sides are online: link, consent, the Collector records the delivery, the farmer confirms it, weighing, "where is my coffee". Record the transactions as evidence.
 
 **Visual demo:** the farmer records their delivery through the VoiceLedger bot. The Collector weighs it in the web app and the farmer receives "Your batch 01-12-2026 KK-ID001 was received at Kirkir: 45 kg". The batch advances a stage, someone uploads a document and the CSV is exported.
 
@@ -391,8 +412,8 @@ Cuts happen in this order:
   - App ID (Jonatan);
   - does the relayer sponsor testnet accounts on our plan?
   - is there a way to create the account without a payment?
-- [ ] **VoiceLedger:** do they accept the JSON contract in §2.4? When will the bot be on staging? Will they send a transcript or audio? Notifications by webhook or by polling? Which languages does the voice recognition support?
-- [ ] Where is staging hosted?
+- [x] **VoiceLedger:** they accepted the JSON contract and webhooks (23 November). Their bot runs locally and they plan to host it on Railway. Still open: when it will be online, and whether they send a transcript or audio.
+- [ ] Where is our staging hosted? Now needed for the integration (27 November).
 - [ ] Does Alejandra agree with farmers signing through the backend wallet?
 - [ ] Who are the week 4 test users, and when are they available?
 
@@ -409,6 +430,13 @@ Cuts happen in this order:
 - [ ] Which documents are uploaded, and at which stage (receipt, certificates, sales documents)?
 - [ ] Which columns do they need in the CSV?
 
+**From the 27 November meeting**
+
+- [ ] Does the cooperative allow us to use its farmer IDs? Expected within a few days, after the 30 November meeting. If not, we use internal IDs.
+- [ ] Which cooperative takes part in the pilot?
+- [ ] Does the bot have to say that the cooperative approved the pilot's terms and conditions? Which document does the consent link to?
+- [ ] Final questionnaire list for VoiceLedger, including whether any photo is needed.
+
 ---
 
 ## 5. Risks
@@ -423,6 +451,8 @@ Cuts happen in this order:
   - The key lives only in the backend, and the admin can replace the wallet with `set_farmer_agent`.
 - **Typed GPS:** error-prone. We check that the coordinates fall inside Gomma and ask for confirmation.
 - **Dependency on VoiceLedger:** the "a farmer creates a batch" evidence goes through their bot. Mitigation: agree on the JSON contract in week 0 and have the simulator by week 2; the on-chain transaction is the same whether it comes from their bot or the simulator.
+- **The bot is not hosted yet** and its hosting depends on VoiceLedger's payment (27 November). Mitigation: the SOW evidence can come from the simulator; the joint test waits for both sides to be online.
+- **Permission to use the cooperative's farmer IDs is pending** (27 November). Without it, real farmers cannot be linked. Mitigation: internal IDs, paired with the cooperative's later on our side. Test users can be linked with test IDs in the meantime.
 - **Data that arrives by voice:** it may be mis-transcribed (IDs, kg, coordinates). We validate everything on our side and return clear errors so the bot can ask for confirmation.
 - **Answers from Ethiopia:** if they do not arrive in time, we move forward with configurable assumptions.
 

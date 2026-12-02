@@ -57,7 +57,11 @@ Telegram is the farmers' only point of contact with the system. CofiBlocks manag
 | Short farm questionnaire and the limited existing values needed by the bot | Based on the lists below; CofiBlocks will provide these before profile testing, without requiring a general-purpose profile lookup API |
 | Meaning and units of the existing land areas, and meaning of the coordinates | Confirm the actual area units and local conversion factor with the cooperatives, and whether these describe the coffee farm or the beneficiary's residence/total land |
 | Final practice questions and answer choices | Still to confirm; the `practices` example below is provisional |
-| Staging URL and the per-environment secrets (events and webhooks) | When staging is up |
+| Permission to use the cooperative's farmer IDs | Pending the cooperative's data agreement (27 November). We build assuming it is granted. If it is not, CofiBlocks hands over the list with internal IDs instead, and the flow does not change: the facilitator still picks the farmer from the list |
+| Which cooperative takes part | A single cooperative (27 November); which one is still to confirm |
+| Consent in the bot | A single "I agree" is enough; send it as every declaration accepted, with the `consent_version` we provide. The bot links to a document with the details, still to provide |
+| Final questionnaire list | CofiBlocks owes it, including whether any photo is needed |
+| Staging URL and the per-environment secrets (events and webhooks) | When both sides are online: our staging, and the bot's hosting on VoiceLedger's side |
 | Confirmed spelling of the collection center names | Being confirmed with the cooperatives |
 
 ## Who does what
@@ -243,7 +247,7 @@ The farmer was validated against their cooperative's list (see [Linking a farmer
 | `telegram_user_id` | string of digits | Telegram's numeric user ID, as a string (it can exceed JS's safe integer range). |
 | `telegram_username` | string, optional | |
 | `language` | string, optional | Language the farmer chose: `om`, `am` or `en`. |
-| `confirmed_by_telegram_user_id` | string of digits, optional | Telegram ID of the collector who confirmed the farmer (see [Linking a farmer](#linking-a-farmer)). Stored with the event; not checked in the pilot. |
+| `confirmed_by_telegram_user_id` | string of digits, optional | Telegram ID of the facilitator who confirmed the farmer (see [Linking a farmer](#linking-a-farmer)). Stored with the event; not checked in the pilot. |
 
 `result`:
 
