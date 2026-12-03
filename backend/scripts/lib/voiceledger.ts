@@ -96,14 +96,30 @@ export async function linkAndConsent(opts: { coopCode: string; farmerId: string;
   return { farmerRef, linked, consent };
 }
 
-/** The farmer's journey up to a delivery (the bot reports it). Returns each step's result. */
-export async function farmerJourney(opts: { coopCode: string; farmerId: string; center: string; kg: number; telegram?: string }) {
-  const { farmerRef, linked, consent } = await linkAndConsent(opts);
-  const profile = await sendOk('farmer.profile', {
+/** The farmer's farm profile (a new version on every call). */
+export function sendProfile(farmerRef: string) {
+  return sendOk('farmer.profile', {
     farmer_ref: farmerRef,
     plots: [{ name: 'Plot 1', size: { value: 1.5, unit: 'fachasa' }, location: { lat: 7.86, lng: 36.62, source: 'shared' } }],
     practices: { shade_trees: true, fertilizer: 'compost' },
   });
+}
+
+/** The farmer's answer to a delivery the Collector recorded (`delivery.proposed`). */
+export function confirmationData(proposalId: string, farmerRef: string, accepted: boolean) {
+  return {
+    proposal_id: proposalId,
+    farmer_ref: farmerRef,
+    accepted,
+    answered_at: new Date().toISOString(),
+    transcript: accepted ? 'Eeyyee, kun kan kooti' : 'Lakki',
+  };
+}
+
+/** The farmer's journey up to a delivery the farmer reports (fallback flow). Returns each step's result. */
+export async function farmerJourney(opts: { coopCode: string; farmerId: string; center: string; kg: number; telegram?: string }) {
+  const { farmerRef, linked, consent } = await linkAndConsent(opts);
+  const profile = await sendProfile(farmerRef);
   const deliveryData = { farmer_ref: farmerRef, collection_center: opts.center, estimated_kg: opts.kg, ripeness: 'ripe' };
   const delivery = await sendOk('delivery.created', deliveryData);
   return { farmerRef, linked, consent, profile, delivery, deliveryData };

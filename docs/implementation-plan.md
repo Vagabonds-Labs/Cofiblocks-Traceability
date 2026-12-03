@@ -372,13 +372,13 @@ What is already done is listed under [Status](#status). Still to do:
 
 **Goal:** everything tested end to end, with the evidence ready for the Ambassador.
 
-- **End-to-end script on testnet** (`scripts/`). It runs through the whole flow and produces the list of evidence transactions:
+- [x] **End-to-end script on testnet** (December 2: `npm run sow:evidence`, output in [sow-evidence.md](sow-evidence.md); to run again on staging so it lists the faucet transactions of real Cavos logins). It runs through the whole flow and produces the list of evidence transactions:
   1. a farmer creates a batch;
   2. a Collector adds an authorized event;
   3. an unauthorized attempt is rejected.
-- Automated permission tests in CI: the contract's, plus the API's (every role against every endpoint, and the integration with an invalid signature, a repeated message and an ID that is not on the list).
+- [x] Automated permission tests in CI (December 2, `.github/workflows/ci.yml`): the contract's 29, plus 165 API tests (every role against every endpoint, the cooperative rules, sessions, and the integration with a missing, invalid or stale signature, a changed body, a repeated message and an ID that is not on the list).
 - Validation with test users: Karla, WHH and a few farmers and cooperative staff. Fix whatever comes up.
-- **Open-source documentation:** README for each part, architecture, how to run it and how to verify a batch.
+- [x] **Open-source documentation:** README for each part, architecture, how to run it and [how to verify a batch](verify-a-batch.md). Still to choose: the license.
 - **Demo video:**
   1. email login;
   2. delivery through the VoiceLedger bot (or the simulator);

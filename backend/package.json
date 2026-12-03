@@ -22,7 +22,9 @@
     "voiceledger:deliveries": "tsx scripts/delivery-flow.ts",
     "batch:stages": "tsx scripts/stage-flow.ts",
     "sow:evidence": "tsx scripts/sow-evidence.ts",
-    "db:seed": "tsx scripts/seed.ts"
+    "db:seed": "tsx scripts/seed.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.check.json"
   },
   "keywords": [],
   "author": "",
@@ -58,8 +60,11 @@
     "@types/luxon": "^3.7.1",
     "@types/multer": "^2.0.0",
     "@types/node": "^20.10.6",
+    "@types/supertest": "^6.0.3",
+    "supertest": "^7.1.4",
     "tsc-alias": "^1.8.16",
     "tsx": "^4.7.0",
-    "typescript": "^5.3.3"
+    "typescript": "^5.3.3",
+    "vitest": "^3.2.4"
   }
 }

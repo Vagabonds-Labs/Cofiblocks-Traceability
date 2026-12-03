@@ -24,10 +24,14 @@ backend/
 │   └── migrations/            # applied with `prisma migrate deploy`; need a new database
 ├── scripts/
 │   ├── seed.ts                # union, 3 cooperatives and their 11 collection centers
-│   └── grant-admin.ts         # grants admin rights to an address
+│   ├── grant-admin.ts         # grants admin rights to an address
+│   ├── sow-evidence.ts        # end-to-end run on testnet that writes the SOW evidence
+│   └── lib/                   # shared by the scripts: staff, VoiceLedger client, stages
+├── test/                      # API tests (vitest + supertest)
 ├── locales/                   # notification texts (en, es, om, am)
 └── src/
-    ├── index.ts               # Express app and routes
+    ├── app.ts                 # Express app and routes
+    ├── index.ts               # starts the server, the bot webhook and the worker
     ├── routes/                # endpoints
     ├── schemas/               # input validation with zod
     ├── services/
@@ -91,6 +95,10 @@ npm run admin:grant -- G…
 | `STELLAR_FARMER_AGENT_SECRET` | Secret key of the farmer agent (`stellar keys show cofi-farmer-agent`). |
 | `STELLAR_FAUCET_SECRET`, `FAUCET_AMOUNT_XLM` | Testnet faucet account (`stellar keys show cofi-faucet`) and the XLM sent to each staff wallet (default 10). |
 | `VOICELEDGER_WEBHOOK_SECRET` | Shared secret for VoiceLedger's HMAC signatures. Empty = the integration answers 503. |
+| `VOICELEDGER_NOTIFY_URL`, `VOICELEDGER_NOTIFY_SECRET` | VoiceLedger's webhook URL and the secret we sign our notifications with. Without a URL they stay queued. |
+| `INTEGRATION_WORKER` | `off` disables the background worker (webhooks and delivery expiry). |
+| `NODE_ENV` | `production` on staging and production: cookies are then issued for `.cofiblocks.com`, so the web app and the API must be subdomains of it. |
+| `LOG_LEVEL` | Optional. Defaults to `info` in production and `debug` otherwise. |
 | `STELLAR_RPC_URL`, `STELLAR_HORIZON_URL` | Optional. Defaults to the network's public endpoints. |
 | `STELLAR_TRACEABILITY_ADDRESS` | Optional. Overrides the contract address in `src/lib/StellarContracts/deployments.ts`. |
 | `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_STORAGE_BUCKET` | Supabase Storage (public bucket for images such as farm logos). |
@@ -103,6 +111,9 @@ npm run admin:grant -- G…
 | Command | What it does |
 |---|---|
 | `npm run dev` | Server with auto-reload. |
+| `npm test` | API tests (see [Tests](#tests)). |
+| `npm run typecheck` | Type-checks `src`, `scripts` and `test`. |
+| `npm run sow:evidence -- KK ID001 --out ../docs/sow-evidence.md` | The whole flow on testnet, writing the transactions to hand in (see [VoiceLedger integration](#voiceledger-integration)). |
 | `npm run build` / `npm start` | Compiles to `dist/` and runs it. There is also a `dockerfile`. |
 | `npm run prisma:migrate` | Creates a new migration in development. |
 | `npm run prisma:studio` | Database browser. |
@@ -186,16 +197,30 @@ Retries with the same `event_id` get the stored answer and never write on chain 
 
 Pilot settings still being confirmed (consent texts, the fachasa → hectare factor, the pilot area for GPS checks) live in `src/config/pilot.ts`, with `FACHASA_TO_HECTARES` and `FARM_AREA_BBOX` as overrides.
 
-**SOW evidence.** `npm run sow:evidence -- KK ID001 --out ../docs/sow-evidence.md` produces the three on-chain proofs of deliverable 2 on testnet and writes the table of transactions ([last run](../docs/sow-evidence.md)): a farmer creates a batch through the VoiceLedger API; a Collector records weight and receipt (`ReceptionService`: the backend prepares the transaction, the Collector's key signs it, the backend checks it is exactly the prepared call and sends it with fee-bump — the same path the web app will use with Cavos); and two unauthorized attempts sent without simulation, so the contract rejects them on chain (`#4 WRONG_ORGANIZATION`, `#13 RECEPTION_ALREADY_RECORDED`). It needs the backend running on the same database and creates two throwaway Collector accounts per run.
+**SOW evidence.** `npm run sow:evidence -- KK ID001 --out ../docs/sow-evidence.md` runs the pilot's whole flow on testnet and writes the transactions to hand in ([last run](../docs/sow-evidence.md)), grouped by SOW deliverable: the faucet transactions of real Cavos logins (read from the database); a farmer creates a batch (linked, consent and profile through the VoiceLedger API, then the Collector records the delivery and the farmer confirms it); a Collector records weight and receipt (prepared by the backend, signed with the Collector's key, checked and sent with fee-bump, the same path the web app uses with Cavos); two unauthorized attempts sent without simulation, so the contract rejects them on chain (`#4 WRONG_ORGANIZATION`, `#13 RECEPTION_ALREADY_RECORDED`); and every later stage by its role, two documents, "Verified on Stellar" and the CSV. It needs the backend running on the same database and creates five throwaway staff accounts per run.
 
 **Simulator.** With the backend running, `npm run voiceledger:demo -- KK ID001` runs a farmer's whole journey (link → consent → profile → delivery → retry) through the signed API and prints the Stellar Expert link of each step. `npm run voiceledger:send` sends a single event. `npm run voiceledger:deliveries -- KK ID001` tests the whole delivery flow on testnet (a Collector records, the farmer confirms, rejects or the Collector cancels, the weight is signed, the bot reads the batches), with a local fake of VoiceLedger's webhook that checks every signature; start the backend with launch config `backend-local-db`, which points the webhooks at it. The OpenAPI description is [`docs/voiceledger-openapi.yaml`](../docs/voiceledger-openapi.yaml).
 
 **Our own bot (`src/bot/`)** is a week-0 prototype from before VoiceLedger took over the bot. It validates the farmer's ID against the list. It is no longer used: it stays off while `TELEGRAM_BOT_TOKEN` is empty.
 
+## Tests
+
+`npm test` runs the API against a real Postgres, with every Stellar call replaced by a fake (`test/setup.ts`), so it needs no network or keys:
+
+- **Permissions** (`test/permissions.test.ts`): every pilot role, an anonymous visitor and an admin against every protected endpoint; the cooperative rules (another cooperative's Collector or Industry Manager, a skipped or reversed stage, a second weight); sessions that are logged out or lose admin rights.
+- **VoiceLedger** (`test/voiceledger.test.ts`): missing, wrong or stale signatures and a body changed after signing; an ID not on the cooperative's list; a repeated event that must not write on chain twice; consent and profile before the link.
+
+The tests use the database in `TEST_DATABASE_URL` (default `postgresql://postgres@127.0.0.1:55432/traceability_test`) and refuse any database whose name does not end in `_test`. They apply pending migrations and the seed, and never delete anything: every test creates its own data. With the Docker database above, create it once:
+
+```bash
+docker exec cofiblocks-traceability-db createdb -U postgres traceability_test
+```
+
+CI runs them on every push with the contract tests (`.github/workflows/ci.yml`).
+
 ## What is missing
 
 By sprint week (details in the [plan](../docs/implementation-plan.md)):
 
-- **Staging** (postponed): deploy and the cross-domain cookie setup (review finding R6).
-- **Week 3:** the farmers CSV for staff (optional in the plan); photos per stage (a document can be attached instead).
-- **Week 4:** permission tests for every role against every endpoint, in CI.
+- **Staging:** being deployed. Hosting the web app and the API as subdomains of `cofiblocks.com` keeps the cookies working without the cross-domain setup (review finding R6).
+- The farmers CSV for staff (optional in the plan) and photos per stage (a document can be attached instead).

@@ -19,21 +19,18 @@
  * Calls the services directly (no HTTP server needed). Uses DATABASE_URL.
  */
 import 'dotenv/config';
-import { createHash, randomBytes } from 'crypto';
+import { createHash } from 'crypto';
 import { BatchStage, StaffRole } from '@prisma/client';
-import { Keypair, Transaction, TransactionBuilder } from '@stellar/stellar-sdk';
 
-import { ContractFactory } from '@/lib/StellarContracts';
-import type { PreparedTransaction } from '@/lib/StellarContracts/types/transactions';
 import { prisma } from '@/lib/prisma';
 import * as BatchesService from '@/services/app/BatchesService';
 import * as DocumentsService from '@/services/app/DocumentsService';
 import * as StagesService from '@/services/app/StagesService';
 import { getExplorerBaseURL } from '@/services/onchain/OnChainEnvService';
 
+import * as stages from './lib/stages';
 import { createStaff } from './lib/staff';
 
-const client = new ContractFactory().getClient();
 const explorer = (hash: string) => `${getExplorerBaseURL()}/tx/${hash}`;
 
 function check(condition: unknown, message: string): asserts condition {
@@ -55,31 +52,18 @@ async function rejects(task: () => Promise<unknown>, code: string, message: stri
   check(false, `${message}: it was accepted`);
 }
 
-const sign = (prepared: PreparedTransaction, keypair: Keypair) => {
-  const tx = TransactionBuilder.fromXDR(prepared.xdr, client.networkPassphrase) as Transaction;
-  tx.sign(keypair);
-  return tx.toXDR();
-};
-
-type Staff = Awaited<ReturnType<typeof createStaff>>;
+type Staff = stages.Staff;
 
 async function advance(staff: Staff, batchId: string, stage: BatchStage, extra: { weightKg?: number; notes?: string } = {}) {
-  const input = { batchId, stage, weightKg: extra.weightKg ?? null, notes: extra.notes ?? `${stage} (script)` };
-  const { prepared } = await StagesService.prepareStage(staff.user.id, input);
-  const signed = sign(prepared, staff.keypair);
-  const step = await StagesService.submitStage(staff.user.id, input, signed);
-  check(step.stage === stage, `${stage} by ${staff.role}: ${explorer(step.tx_hash)}`);
-  return { input, signed, step };
+  const result = await stages.advance(staff, batchId, stage, extra);
+  check(result.step.stage === stage, `${stage} by ${staff.role}: ${explorer(result.step.tx_hash)}`);
+  return result;
 }
 
 async function attach(staff: Staff, batchId: string, name: string, kind: DocumentsService.DocumentKind) {
-  const buffer = Buffer.concat([Buffer.from(`%PDF-1.4\n% ${name}\n`), randomBytes(64)]);
-  const file = { buffer, originalname: name, mimetype: 'application/pdf', size: buffer.length };
-  const uploaded = await DocumentsService.upload(staff.user.id, batchId, file, kind);
-  const prepared = await DocumentsService.prepareAttach(staff.user.id, batchId, uploaded.id);
-  const document = await DocumentsService.submitAttach(staff.user.id, batchId, uploaded.id, sign(prepared, staff.keypair));
-  check(document.attachedAt && document.txHash, `${name} attached by ${staff.role}: ${document.explorerUrl}`);
-  return { file, document };
+  const result = await stages.attach(staff, batchId, name, kind);
+  check(result.document.attachedAt && result.document.txHash, `${name} attached by ${staff.role}: ${result.document.explorerUrl}`);
+  return result;
 }
 
 async function main() {

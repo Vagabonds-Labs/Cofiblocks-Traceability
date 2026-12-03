@@ -33,7 +33,7 @@ import * as ReceptionService from '@/services/app/ReceptionService';
 import { getExplorerBaseURL } from '@/services/onchain/OnChainEnvService';
 
 import { createCollector } from './lib/staff';
-import { linkAndConsent, sendEvent, sendOk, signedGet } from './lib/voiceledger';
+import { confirmationData, linkAndConsent, sendEvent, sendOk, signedGet } from './lib/voiceledger';
 
 const client = new ContractFactory().getClient();
 const explorer = (hash: string) => `${getExplorerBaseURL()}/tx/${hash}`;
@@ -103,13 +103,7 @@ async function waitFor(type: string, match: (data: Record<string, unknown>) => b
   }
 }
 
-const answer = (proposalId: string, farmerRef: string, accepted: boolean) => ({
-  proposal_id: proposalId,
-  farmer_ref: farmerRef,
-  accepted,
-  answered_at: new Date().toISOString(),
-  transcript: accepted ? 'Eeyyee, kun kan kooti' : 'Lakki',
-});
+const answer = confirmationData;
 
 async function main() {
   const [coopCode, farmerId] = process.argv.slice(2).filter((arg, i, all) => !arg.startsWith('--') && !all[i - 1]?.startsWith('--'));

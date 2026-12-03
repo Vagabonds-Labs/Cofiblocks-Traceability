@@ -40,15 +40,6 @@
         "dev"
       ],
       "port": 4001
-    },
-    {
-      "name": "webapp-local-copy",
-      "runtimeExecutable": "bash",
-      "runtimeArgs": [
-        "-c",
-        "cd /private/tmp/claude-501/-Users-jonatan-Desktop-cofiblocks-Cofiblocks-Traceability/0962c48a-3871-46a0-b4e7-e77bf248df0b/scratchpad/webapp-copy && ./node_modules/.bin/next dev --webpack -p 3001"
-      ],
-      "port": 3001
     }
   ]
 }

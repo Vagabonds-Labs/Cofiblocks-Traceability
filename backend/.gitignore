@@ -7,3 +7,5 @@ dist/
 
 /src/generated/prisma
 uploads/
+# Documents written by the API tests.
+tmp/

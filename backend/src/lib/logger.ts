@@ -2,7 +2,8 @@
 import pino from "pino";
 
 export const logger = pino({
-  level: process.env.NODE_ENV === "production" ? "info" : "debug",
+  // `LOG_LEVEL` overrides it (the tests use `silent`).
+  level: process.env.LOG_LEVEL || (process.env.NODE_ENV === "production" ? "info" : "debug"),
   transport: {
     target: "pino-pretty",
     options: {

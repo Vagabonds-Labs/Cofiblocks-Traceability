@@ -1,6 +1,6 @@
 # CofiBlocks Traceability
 
-> 🚧 **Under construction.** This project is in active development: some parts already run on Stellar Testnet and others are still a plan. None of it is ready for production or real data.
+> 🚧 **Pilot on testnet.** The whole flow runs on Stellar Testnet, with tests in CI. It is not ready for mainnet or for production data yet.
 
 Coffee traceability from the farm to export, verifiable on [Stellar](https://stellar.org). The first pilot runs with coffee cooperatives in the Jimma zone (Gomma woreda), Ethiopia.
 
@@ -36,8 +36,8 @@ Cooperative and union staff ── Web app ── signs ────────
 
 | Actor | Channel | What they do |
 |---|---|---|
-| Farmer | Telegram bot with voice, built by [VoiceLedger](#partners) | Registers with the ID their cooperative gave them, signs the EUDR consent, adds their farm and records each delivery. |
-| Coffee Collector (collection center) | Web app | Records the weight and receipt of each delivery. |
+| Farmer | Telegram bot with voice, built by [VoiceLedger](#partners) | Is linked once by a project facilitator, signs the EUDR consent, adds their farm, confirms each delivery the Collector records and asks where their coffee is. |
+| Coffee Collector (collection center) | Web app | Records each delivery (the farmer confirms it in the bot), then signs its weight and receipt. |
 | Industry Manager and Store Keeper | Web app | Move the batch through washing, fermentation, drying, storage and transport to the union. |
 | Export Manager (union) | Web app | Records quality, export preparation and the sale. Produces reports. |
 | Admin | Web app | Assigns roles and uploads each cooperative's farmer list. |
@@ -65,17 +65,18 @@ The current work is a 4-week sprint funded by a **Stellar Instaward** (November 
 2. **Role-based smart contracts:** the farmer's delivery and the collector's weight are immutable; after that a batch can only move to the next stage or get documents attached. The contract rejects any unauthorized action.
 3. **Web interface:** each role performs its actions, views the batch history, uploads documents and exports CSV.
 
-| Week | Focus | Status |
-|---|---|---|
-| 0 (Nov 9–13) | Repo base, v0 contract on testnet, Cavos login, roles and farmer upload, languages | ✅ Nearly done |
-| 1 (Nov 16–20) | Invisible wallets with a faucet, farmer-agent wallet, VoiceLedger integration, staging | 🟡 Done and tested on testnet with a real Cavos login, data on Supabase; staging pending |
-| 2 (Nov 23–27) | v1 contract with every permission and its tests, farmer deliveries and profile | 🟡 v1 contract deployed early (29 tests); deliveries and profile pending |
-| 3 (Nov 30 – Dec 4) | Web app for the full flow: weight, stages, documents, history and CSV | ⏳ |
-| 4 (Dec 7–11) | End-to-end tests, CI tests, demo and documentation | ⏳ |
+| Focus | Status |
+|---|---|
+| Repo base, Cavos login, roles and farmer upload, languages | ✅ |
+| Invisible wallets with a faucet, farmer-agent wallet, VoiceLedger integration | ✅ Tested on testnet with a real Cavos login |
+| v1 contract with every permission and its tests; farmer consent, profile and deliveries | ✅ 29 contract tests |
+| Web app for the full flow: deliveries, weight, stages, documents, history and CSV | ✅ |
+| End-to-end evidence script, API permission tests in CI, documentation | ✅ |
+| Staging, joint test with VoiceLedger's bot, demo video, hand-in | 🟡 In progress |
 
 The details (design, decisions, open questions and risks) are in [`docs/implementation-plan.md`](docs/implementation-plan.md).
 
-**After the sprint:** the pilot with about 200 farmers from 3 cooperatives, EUDR reports in GeoJSON, polygons for large farms, daily prices per cooperative, a KPI dashboard and a public batch page with a QR code.
+**After the sprint:** the pilot with about 200 farmers of the selected cooperative, EUDR reports in GeoJSON, polygons for large farms, daily prices per cooperative, a KPI dashboard and a public batch page with a QR code.
 
 **Languages:** English, Spanish, Afaan Oromoo and Amharic. The Oromo and Amharic translations are a first draft and need review by a native speaker.
 
@@ -87,7 +88,7 @@ The details (design, decisions, open questions and risks) are in [`docs/implemen
 | [`backend/`](backend/) | Express + Prisma/Postgres API. Login, roles, farmers, Stellar transactions and the VoiceLedger integration | [README](backend/README.md) |
 | [`webapp/`](webapp/) | Next.js web app for cooperative and union staff | [README](webapp/README.md) |
 | [`scripts/`](scripts/) | Stellar Testnet environment setup | `setup-testnet.sh` |
-| [`docs/`](docs/) | Implementation plan, VoiceLedger integration contract, reviews and design notes | [Plan](docs/implementation-plan.md) · [VoiceLedger](docs/voiceledger-integration.md) |
+| [`docs/`](docs/) | Implementation plan, VoiceLedger integration contract, evidence, reviews and design notes | [Plan](docs/implementation-plan.md) · [VoiceLedger](docs/voiceledger-integration.md) · [Verify a batch](docs/verify-a-batch.md) · [SOW evidence](docs/sow-evidence.md) |
 
 ## Running it locally
 
@@ -102,6 +103,20 @@ Requirements: Node.js 20+, Postgres (local or Supabase), Rust with the `wasm32v1
 2. **Contract.** One is already deployed on testnet. To deploy your own, see [contracts/README.md](contracts/README.md).
 3. **Backend** at `http://localhost:4000`. See [backend/README.md](backend/README.md).
 4. **Web app** at `http://localhost:3000`. See [webapp/README.md](webapp/README.md).
+
+## Tests
+
+Every push runs them in CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)):
+
+- **Contract:** `cargo test` in `contracts/`, 29 tests, including every unauthorized case the SOW lists.
+- **API:** `npm test` in `backend/`, every role against every protected endpoint, the cooperative rules, sessions and the VoiceLedger signature, replay and idempotency checks. They use a throwaway Postgres and fake the Stellar calls (see [backend/README.md](backend/README.md#tests)).
+- **Type checks** of the backend (with its scripts and tests) and the web app.
+
+The same flow on the real testnet, with the transactions to hand in: `npm run sow:evidence` in `backend/` (see [docs/sow-evidence.md](docs/sow-evidence.md)).
+
+## Verifying a batch
+
+Anyone can check a batch against the contract, without trusting our backend: [docs/verify-a-batch.md](docs/verify-a-batch.md).
 
 Contract deployed on testnet (v1): [`CC4ZL3I3…TW524`](https://stellar.expert/explorer/testnet/contract/CC4ZL3I3IDG5BNBBH4XRRM2CWG6VZHJEND2SAHLCY7ISMUEWIG5TW524).
 
