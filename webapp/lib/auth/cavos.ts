@@ -21,6 +21,12 @@ export const cavosConfig: CavosConfig = {
   defaultChain: 'stellar',
   network: process.env.NEXT_PUBLIC_STELLAR_NETWORK === 'mainnet' ? 'mainnet' : 'testnet',
   appSalt: 'cofiblocks-traceability',
+  // Hardware-isolated recovery: Cavos's enclave keeps a sealed copy of the
+  // wallet key, so signing in on a new device restores it there. Without it a
+  // wallet only works on the device that created it (or one with a passkey).
+  // It must also be enabled for the environment in the Cavos dashboard, and
+  // only wallets created while it is on can be recovered.
+  socialRecovery: true,
 }
 
 /**

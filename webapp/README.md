@@ -70,8 +70,8 @@ It needs the backend running (see [backend/README.md](../backend/README.md)). In
 | `NEXT_PUBLIC_STELLAR_NETWORK` | `testnet` or `mainnet`: the network wallets sign for. |
 | `NEXT_PUBLIC_ENV` | `development` or `production`. The `/api` proxy is not used in production. |
 | `JWT_SECRET` | Same value as the backend's `JWT_ACCESS_SECRET`. The middleware uses it to read the role from the token and protect `/profile` and `/admin`. |
-| `NEXT_PUBLIC_CAVOS_APP_ID` | Cavos app. If empty, only wallet login is shown. |
-| `NEXT_PUBLIC_CAVOS_ENVIRONMENT` | Cavos console environment: `production` (default) or `development`. |
+| `NEXT_PUBLIC_CAVOS_APP_ID` | Cavos app. If empty, only wallet login is shown. Use the app's internal UUID, not the dashboard's `cav_…` ID: with `@cavos/kit` 0.6.1, Telegram login fails with the `cav_…` ID (see below). |
+| `NEXT_PUBLIC_CAVOS_ENVIRONMENT` | Cavos console environment: `production` (default) or `development`. With the UUID, this is what picks the environment, and each environment has its own wallets. |
 
 ### Cavos
 
@@ -79,7 +79,10 @@ In the Cavos dashboard you need to:
 
 - register the web app's origins (`http://localhost:3000`, staging…), because the Cavos vault only loads on registered origins;
 - add the login callback URLs for every origin and language: `/login`, `/es/login`, `/om/login` and `/am/login` (for example `http://localhost:3000/om/login`). Cavos returns to the page where the login started, so a language without its URL fails with `redirect_uri is not registered for this app`;
-- enable email and Telegram as login methods.
+- enable email and Telegram as login methods;
+- enable hardware-isolated recovery for the environment (App → Environments). The web app turns it on with `socialRecovery: true`: Cavos's enclave keeps a sealed copy of each wallet's key, so signing in on a new device restores the wallet there. Without it, a wallet only works on the device that created it. Wallets created before recovery was on cannot be recovered on another device.
+
+**App ID.** Each environment has its own `cav_…` ID, but both belong to one app with one internal UUID. Cavos's backend puts that UUID in the Telegram sign-in nonce, while the kit expects the ID it was given, so with a `cav_…` ID Telegram login fails with `the Telegram sign-in URL is not the one this login asked for`. With the UUID both match. To find it, start a Telegram login and read the `nonce` of the `oauth.telegram.org` URL: the UUID is the part before the dot.
 
 The configuration is in `lib/auth/cavos.ts`. **`appSalt` cannot change** once there are users: it names the place where each device stores its key, and if it changes, every user is left waiting to approve their device.
 
