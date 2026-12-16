@@ -4,8 +4,8 @@ import {
   ArchiveBoxIcon,
   ArrowPathIcon,
   ArrowRightIcon,
+  BanknotesIcon,
   CheckIcon,
-  FlagIcon,
   ScaleIcon,
   SparklesIcon,
   UserGroupIcon,
@@ -49,7 +49,8 @@ export function PilotSummary({
   refreshKey: number
   ownCoopId: string | null
   selectedCoopId: string
-  onSelectCooperative: (id: string) => void
+  /** Opens a cooperative's batches. Without it (public page) there is no button. */
+  onSelectCooperative?: (id: string) => void
 }) {
   const t = useTranslations('dashboard')
   const ts = useTranslations('summary')
@@ -225,9 +226,9 @@ export function PilotSummary({
                 label: ts('tile_kg'),
               },
               {
-                icon: FlagIcon,
-                value: number(summary.batches.byStage.DELIVERED ?? 0),
-                label: t('waiting'),
+                icon: BanknotesIcon,
+                value: number(summary.soldKg),
+                label: ts('tile_sold_kg'),
               },
             ].map(({ icon: Icon, value, label }) => (
               <li key={label} className="flex min-w-0 items-center gap-3">
@@ -444,6 +445,7 @@ export function PilotSummary({
                         )}
                       </div>
 
+                      {onSelectCooperative && (
                       <button
                         type="button"
                         onClick={() => onSelectCooperative(coop.id)}
@@ -457,6 +459,7 @@ export function PilotSummary({
                           aria-hidden="true"
                         />
                       </button>
+                      )}
                     </div>
                   </article>
                 )

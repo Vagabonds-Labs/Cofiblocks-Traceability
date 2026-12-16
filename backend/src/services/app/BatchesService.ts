@@ -293,9 +293,9 @@ export async function getBatchNumber(viewer: Viewer, id: string): Promise<string
  * The pilot at a glance: farmers, batches, kg and the latest on-chain steps,
  * overall and per cooperative. Counts only confirmed on-chain records.
  */
-export async function getSummary(_viewer: Viewer, recentLimit = 10) {
+export async function getSummary(recentLimit = 10) {
   const onChain = { createdOnChainAt: { not: null } } satisfies Prisma.BatchWhereInput;
-  const [coops, farmersTotal, farmersLinked, farmersConsented, byStage, byCoop, weighed, recent] = await Promise.all([
+  const [coops, farmersTotal, farmersLinked, farmersConsented, byStage, byCoop, weighed, recent, sold] = await Promise.all([
     prisma.organization.findMany({ where: { kind: 'COOPERATIVE' }, select: { id: true, code: true, name: true, _count: { select: { collectionCenters: true } } }, orderBy: { chainId: 'asc' } }),
     prisma.farmer.groupBy({ by: ['organizationId'], _count: { _all: true } }),
     prisma.farmer.groupBy({ by: ['organizationId'], where: { registeredAt: { not: null } }, _count: { _all: true } }),
@@ -308,11 +308,28 @@ export async function getSummary(_viewer: Viewer, recentLimit = 10) {
       take: recentLimit,
       include: { batch: { include: batchInclude } },
     }),
+    // Sold batches with their stage weights: few, so the sum is done here.
+    prisma.batch.findMany({
+      where: { ...onChain, stage: 'SOLD' },
+      select: { organizationId: true, weightGrams: true, events: { select: { data: true }, orderBy: { createdAt: 'asc' } } },
+    }),
   ]);
 
   const count = (rows: { organizationId: string; _count: { _all: number } }[], id: string) =>
     rows.find((r) => r.organizationId === id)?._count._all ?? 0;
   const gramsToKg = (grams: bigint | null | undefined) => (grams ? Number(grams) / 1000 : 0);
+  // A sold batch weighs what its latest stage said, or the reception weight.
+  const soldKgOf = (batch: (typeof sold)[number]) => {
+    const latest = batch.events
+      .map((event) => (event.data as { weight_kg?: number | null } | null)?.weight_kg)
+      .filter((kg): kg is number => typeof kg === 'number' && kg > 0)
+      .pop();
+    return latest ?? gramsToKg(batch.weightGrams);
+  };
+  const soldKg = (organizationId?: string) =>
+    Math.round(
+      sold.filter((b) => !organizationId || b.organizationId === organizationId).reduce((sum, b) => sum + soldKgOf(b), 0) * 1000
+    ) / 1000;
   const stageCounts: Partial<Record<BatchStage, number>> = {};
   for (const row of byStage) stageCounts[row.stage] = (stageCounts[row.stage] ?? 0) + row._count._all;
 
@@ -327,6 +344,7 @@ export async function getSummary(_viewer: Viewer, recentLimit = 10) {
       byStage: stageCounts,
     },
     receivedKg: gramsToKg(weighed._sum.weightGrams),
+    soldKg: soldKg(),
     cooperatives: coops.map((coop) => {
       const batches = byCoop.find((r) => r.organizationId === coop.id);
       return {
@@ -338,6 +356,7 @@ export async function getSummary(_viewer: Viewer, recentLimit = 10) {
         farmersLinked: count(farmersLinked, coop.id),
         batches: batches?._count._all ?? 0,
         receivedKg: gramsToKg(batches?._sum.weightGrams),
+        soldKg: soldKg(coop.id),
         byStage: Object.fromEntries(byStage.filter((r) => r.organizationId === coop.id).map((r) => [r.stage, r._count._all])) as Partial<Record<BatchStage, number>>,
       };
     }),

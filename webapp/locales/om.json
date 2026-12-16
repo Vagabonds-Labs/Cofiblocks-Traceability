@@ -169,14 +169,18 @@
     "button_logout": "Ba'i",
     "section_admin": "Bulchiinsa",
     "manage_users": "Fayyadamtootaa fi gahee",
-    "manage_farmers": "Qonnaan bultoota"
+    "manage_farmers": "Qonnaan bultoota",
+    "button_help": "Gargaarsa"
   },
   "footer": {
     "description": "Hordoffii baachii buna hundaa, qonnaa hanga alergiitti. Stellar irratti mirkanaa'e.",
     "links": "Liinkiiwwan",
     "about": "Waa'ee CofiBlocks",
     "contact": "Nu quunnamaa",
-    "trademark": "© {year} CofiBlocks"
+    "trademark": "© {year} CofiBlocks",
+    "help": "Gargaarsa",
+    "terms": "Haalawwan itti fayyadamaa",
+    "privacy": "Imaammata dhuunfaa"
   },
   "home": {
     "meta_title": "CofiBlocks Traceability",
@@ -360,16 +364,18 @@
     "balance": "Haftee:",
     "view_account": "Stellar Expert irratti ilaali",
     "view_funding": "Taransaakshinii maallaqa itti galchuu ilaali",
-    "current_balance": "Haftee ammaa",
+    "current_balance": "Kireditii neetworkii",
     "balance_unavailable": "Hafteen hin argamu",
-    "testnet_hint": "Haftee pirojektii Stellar Testnet irratti.",
+    "testnet_hint": "Kireditii yaalii herregni kee tarkaanfiiwwan akka galmeessuuf siif kennine. Maallaqa miti, baasuunis hin danda’amu.",
     "mainnet_hint": "Haftee kee neetworkii Stellar irratti.",
     "refresh_error": "Haaromsuun hin danda’amne. Hafteen dhumaa mul’achaa jira.",
     "refresh_balance": "Haftee haaromsi",
     "address": "Teessoo Stellar",
     "copy_address": "Teessoo waraabi",
     "address_copied": "Teessoon waraabame",
-    "copy_error": "Waraabuun hin danda’amne. Teessoo filadhuutii harkaan waraabi."
+    "copy_error": "Waraabuun hin danda’amne. Teessoo filadhuutii harkaan waraabi.",
+    "section_title": "Herrega kee blockchain irratti",
+    "section_hint": "Odeeffannoo teeknikaa gargaarsaaf: teessoo, kireditii neetworkii fi tiraanzaakshinii."
   },
   "stages": {
     "DELIVERED": "Galfame",
@@ -436,7 +442,7 @@
     "weight_label": "Ulfaatina madaalii irratti",
     "photo_label": "Suuraa ragaa",
     "photo_choose": "Suuraa kaasi ykn filadhu",
-    "photo_hint": "Mallattoon (hash) isaa qofti Stellar irra deema.",
+    "photo_hint": "Suuraan bilbila kee irra hafa; mallattoon dijitaalaa isaa qofti kuufama.",
     "notes_label": "Yaadannoo (filannoo)",
     "immutable_hint": "Ulfaatinni fi ragaan al tokko qofa galmeeffamu, booda jijjiiramuu hin danda'an.",
     "submit": "Mallatteessi fi galmeessi",
@@ -475,7 +481,8 @@
     "event_received": "{center} irratti {kg} kg madaalame",
     "event_stage": "{batch} gara sadarkaa haaraatti ce'e",
     "view_tx": "Daddabarsa",
-    "event_delivered_confirmed": "{farmer} {center}tti kg {kg} galche"
+    "event_delivered_confirmed": "{farmer} {center}tti kg {kg} galche",
+    "tile_sold_kg": "kg gurgurame"
   },
   "dashboard": {
     "title": "Waldaalee sadii. Imala bunaa tokko.",
@@ -507,7 +514,7 @@
     "no_recent_activity": "Oduu pirojektii dhumaa keessatti sochiin hin jiru.",
     "view_selected": "Tuuta ilaali",
     "explore": "Waldaa ilaali",
-    "activity": "Sochii waldaalee",
+    "activity": "Sochii dhiyoo",
     "activity_hint": "Tarkaanfiiwwan dhumaa galmaa’an · waldaalee hunda"
   },
   "deliveries": {
@@ -548,7 +555,7 @@
     "confirm_hint": "Hanga qonnaan bulaan mirkaneessutti Stellar irratti wanti galmaa'u hin jiru. Yeroo eegaa jirutti haquu dandeessa.",
     "submit": "Akka mirkaneessuuf qonnaan bulaatti ergi",
     "sending": "Ergaa jira…",
-    "sent": "Kg {kg} qonnaan bulaatti ergameera",
+    "sent": "Galmeen kg {kg} akka mirkaneessuuf qonnaan bulaatti ergameera",
     "sent_text": "{farmer} bot keessatti akka mirkaneessu gaafatama. Erga mirkanaa’ee galmaa’ee booda, fudhannaawwan xumuramuu qaban keessatti argita.",
     "error_generic": "Rakkoon uumameera. Irra deebi'ii yaali."
   },
@@ -622,7 +629,7 @@
       "file_hint": "PDF, suuraa, Excel ykn Word, hanga 10 MB.",
       "too_large": "Faayiliin 10 MB caala.",
       "uploaded_hint": "Duraan olkaa'ameera. Baachii irratti maxxansuuf mallatteessi.",
-      "hash_hint": "Faayiliin dhuunfaa ta'ee hafa; mallattoon isaa (hash) Stellar irra kaa'ama.",
+      "hash_hint": "Faayiliin dhuunfaa ta’ee hafa. Mallattoon dijitaalaa isaa qofti kuufama, akka namni kamiyyuu akka hin jijjiiramne mirkaneessuu danda’uuf.",
       "submit": "Olkaa'ii mallatteessi",
       "done": "Sanadni maxxanfameera"
     }
@@ -644,5 +651,38 @@
     "processing_title": "Mirkaneessuun galmaa’aa jira",
     "history_title": "Seenaa geessiisaa dhiheenyaa",
     "show_more": "Dabalata ilaali"
+  },
+  "legal": {
+    "pending": "Galmeen kun xumuramaa jira, dhiyootti as irratti maxxanfama.",
+    "terms": {
+      "title": "Haalawwan itti fayyadamaa"
+    },
+    "privacy": {
+      "title": "Imaammata dhuunfaa"
+    }
+  },
+  "help": {
+    "title": "Gargaarsa",
+    "subtitle": "Gaaffiiwwanii fi deebiiwwan waldaalee, yuuniyeenii fi garee pirojektiitiif. Qonnaan bultoonni bootii Telegram qofa fayyadamu.",
+    "q_what": "Appiin kun maaliif tajaajila?",
+    "a_what": "Tarkaanfii buna yaalichaa hunda galmeessa, dhiyeessii qonnaan bulaa irraa hanga gurgurtaatti. Tarkaanfii tokkoon tokkoon isaa namni itti gaafatamu mallatteessa, namni kamiyyuu odeeffannoo dhuunfaa osoo hin argin mirkaneessuu danda’a.",
+    "q_role": "Gahee koo akkamitti argadha?",
+    "a_role": "Telegram ykn imeeliin seeni. Achiis bulchaan tokko gahee fi waldaa kee siif ramada (walitti qabdootaaf ammoo buufata walitti qabaa). Hanga sanaatti cuunfaa ilaaluu dandeessa, hojiiwwan garuu miti.",
+    "q_role_missing": "Gahee koo haaraa ykn hojiiwwan koo hin argu",
+    "a_role_missing": "Appii keessaa ba’ii deebi’i, ykn fuula haaromsi. Yoo ammas hin mul’anne, akkuma duraan seente seenuu kee mirkaneeffadhu: Telegram fi imeeliin herrega adda addaa ti, gaheen ammoo isaan keessaa tokkoof kennama.",
+    "q_delivery": "Dhiyeessiin akkamitti galmaa’a?",
+    "a_delivery": "1. Walitti qabaan qonnaan bulaa, buufata walitti qabaa fi ulfaatina galmeessa.\n2. Qonnaan bulaan bootii Telegram irratti mirkaneessa. Yeroo sana qofa baachiin uumama.\n3. Walitti qabaan simannaa suuraa nagahee wajjin galmeessa.",
+    "q_stages": "Baachii gara sadarkaa itti aanutti eenyutu dabarsa?",
+    "a_stages": "• Industry Manager: dhiquu, bukeessuu, gogsuu fi kuusuu.\n• Store Keeper: gara yuuniyeeniitti geejjibuu.\n• Export Manager: alergiif qophaa’e fi gurgurame.\nFuulli jalqabaa kee baachiiwwan si eeggatan agarsiisa.",
+    "q_approve": "Foddaan akkan mirkaneessu na gaafatu maali?",
+    "a_approve": "Cavos irraa dhufa, tajaajila herrega kee eegu. Tarkaanfiin ati galmeessitu hundi achitti mirkanaa’a, homaa si hin baasisu. Amma foddaan sun Afaan Ingiliffaa qofaan jira.",
+    "q_cost": "Wanta tokko nan kaffalaa? XLM maali?",
+    "a_cost": "Lakki. CofiBlocks kaffaltii neetworkii kaffala. XLM piroofaayilii kee irra jiru kireditii yaalii pirojektichaa kan herregni kee akka hojjetuuf ta’e: maallaqa miti, baasuunis hin danda’amu.",
+    "q_documents": "Galmee akkamii qabsiisuu danda’a?",
+    "a_documents": "Suuraa ykn PDF hanga MB 10: nagahee, gabaasa qulqullinaa, ragaa, galmee gurgurtaa. Faayiliin dhuunfaa ta’ee hafa. Mallattoon dijitaalaa isaa qofti kuufama, akka namni kamiyyuu akka hin jijjiiramne mirkaneessuu danda’uuf.",
+    "q_farmers": "Qonnaan bultoonni appii kana ni barbaadu?",
+    "a_farmers": "Lakki. Qonnaan bultoonni herrega isaanii walitti hidhu, waliigaltee kennu, dhiyeessii mirkaneessu, bunni isaanii eessa akka jiru bootii Telegram irratti gaafatu, gargaarsa mijeessitoota pirojektichaatiin.",
+    "q_contact": "Yoo wanti tokko hin hojjenne eenyutti himu?",
+    "a_contact": "Garee dirree pirojektichaatti himi, isaanis CofiBlocksitti dabarsu. Maal hojjechaa akka turte himi, yoo dandeesse suuraa iskiriinii ergi."
   }
 }

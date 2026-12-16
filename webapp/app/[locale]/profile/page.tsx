@@ -4,6 +4,7 @@ import {
   ArrowLeftIcon,
   BuildingOffice2Icon,
   CheckCircleIcon,
+  ChevronDownIcon,
   MapPinIcon,
   EnvelopeIcon,
   InformationCircleIcon,
@@ -182,13 +183,7 @@ export default function ProfilePage() {
         </p>
       )}
 
-      <div
-        className={`grid gap-5 ${user.walletAddress ? 'lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]' : ''}`}
-      >
-        {user.walletAddress && (
-          <WalletCard key={user.walletAddress} address={user.walletAddress} />
-        )}
-
+      <div className="grid gap-5">
         <section
           className="flex min-w-0 flex-col rounded-[28px] border border-[#e0e5d9] bg-[#fffefb] p-5 sm:p-7"
           aria-labelledby="profile-identity-title"
@@ -322,6 +317,30 @@ export default function ProfilePage() {
           </div>
         </section>
       </div>
+
+      {/* Secondary on purpose: users don't need it, and a balance can read as
+          money. Kept for support (balance, funding transaction, address). */}
+      {user.walletAddress && (
+        <details className="group mt-5 rounded-[28px] border border-[#e0e5d9] bg-[#fffefb]">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-[28px] px-5 py-4 sm:px-7 [&::-webkit-details-marker]:hidden">
+            <span className="min-w-0">
+              <span className="block text-sm font-bold text-[#2d432e]">
+                {t('wallet.section_title')}
+              </span>
+              <span className="mt-0.5 block text-xs text-[#68756a]">
+                {t('wallet.section_hint')}
+              </span>
+            </span>
+            <ChevronDownIcon
+              className="h-4 w-4 shrink-0 text-[#68756a] transition-transform group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+          <div className="px-3 pb-3 sm:px-4 sm:pb-4">
+            <WalletCard key={user.walletAddress} address={user.walletAddress} />
+          </div>
+        </details>
+      )}
     </main>
   )
 }

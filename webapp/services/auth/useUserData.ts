@@ -35,6 +35,7 @@ export function useUserData() {
 
       // If we have a token, load user from API
       const fetched = await authService.getCurrentUserFromApi()
+      authService.rememberUser(fetched)
       setUser(fetched)
 
     } catch (err) {
@@ -60,5 +61,18 @@ export function useUserData() {
     setLoading(false)
   }, [])
 
-  return { user, loading, error, loadUser, setUser, clearUser }
+  // Background check (back to the tab, for example): picks up a role an admin
+  // changed meanwhile. Quiet: no loading state, and a failure keeps the user.
+  const syncUser = useCallback(async () => {
+    if (!authService.isAuthenticated()) return
+    try {
+      const fetched = await authService.getCurrentUserFromApi()
+      authService.rememberUser(fetched)
+      setUser(fetched)
+    } catch {
+      // The next load or the 5-minute refresh will try again.
+    }
+  }, [])
+
+  return { user, loading, error, loadUser, syncUser, setUser, clearUser }
 }

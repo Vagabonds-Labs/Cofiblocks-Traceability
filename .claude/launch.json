@@ -40,6 +40,22 @@
         "dev"
       ],
       "port": 4001
+    },
+    {
+      "name": "webapp-local-db",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "NEXT_PUBLIC_API_URL=http://localhost:4001",
+        "npm",
+        "--prefix",
+        "webapp",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3001"
+      ],
+      "port": 3001
     }
   ]
 }

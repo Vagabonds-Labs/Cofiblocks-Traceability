@@ -63,7 +63,7 @@ const ENDPOINTS: Endpoint[] = [
   // Any signed-in user: the data is pseudonymous and already public on chain.
   { name: 'GET /api/auth/me', allowed: SIGNED_IN, send: (h) => api().get('/api/auth/me').set(h) },
   { name: 'GET /api/batches', allowed: SIGNED_IN, send: (h) => api().get('/api/batches').set(h) },
-  { name: 'GET /api/batches/summary', allowed: SIGNED_IN, send: (h) => api().get('/api/batches/summary').set(h) },
+  { name: 'GET /api/batches/summary', allowed: PERSONAS, send: (h) => api().get('/api/batches/summary').set(h) },
   { name: 'GET /api/batches/export.csv', allowed: SIGNED_IN, send: (h) => api().get('/api/batches/export.csv').set(h) },
   { name: 'GET /api/organizations', allowed: SIGNED_IN, send: (h) => api().get('/api/organizations').set(h) },
   {

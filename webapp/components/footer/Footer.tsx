@@ -1,9 +1,11 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
+import Link from 'next/link'
 
 export function Footer() {
   const t = useTranslations()
+  const locale = useLocale()
 
   return (
     <footer className="border-t border-[#dfe4d8] bg-[#eaf0e5] text-[#53634f]">
@@ -15,14 +17,25 @@ export function Footer() {
           </div>
           <div>
             <h2 className="mb-3 text-sm font-semibold text-[#284e3b]">{t('footer.links')}</h2>
-            <a
-              href="https://cofiblocks.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm underline-offset-4 hover:underline"
-            >
-              {t('footer.about')}
-            </a>
+            <ul className="space-y-2 text-sm">
+              {(['help', 'terms', 'privacy'] as const).map((page) => (
+                <li key={page}>
+                  <Link href={`/${locale}/${page}`} className="underline-offset-4 hover:underline">
+                    {t(`footer.${page}`)}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <a
+                  href="https://cofiblocks.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline-offset-4 hover:underline"
+                >
+                  {t('footer.about')}
+                </a>
+              </li>
+            </ul>
           </div>
           <div>
             <h2 className="mb-3 text-sm font-semibold text-[#284e3b]">{t('footer.contact')}</h2>

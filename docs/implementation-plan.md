@@ -26,6 +26,26 @@
 
 > **Alejandra Vargas (Ambassador Chapter Lead) needs to be told about a change from the SOW.** The SOW says every actor, farmers included, signs in with email and gets an invisible wallet. In practice, farmers use VoiceLedger's Telegram bot and our backend signs for them. The "A Farmer creates a batch" evidence will be a transaction signed by the farmer-agent wallet, with the `farmer_ref` in the event. It is best to tell her before handing in the evidence.
 
+**December review meeting (CofiBlocks team), before showing the app to Ethiopia:**
+
+- Done right after it:
+  - The pilot overview (totals and cooperative cards) is public on the landing page; batches still need sign-in.
+  - The "to weigh" figure was replaced by **kg sold**, which uses the latest stage weight.
+  - "Around the cooperatives" became "Latest activity".
+  - The collector's message now reads "{kg} kg delivery sent to the farmer to confirm".
+  - The document and receipt hints no longer mention Stellar.
+  - The profile's wallet card moved to a collapsed "Your blockchain account" section at the end; the balance reads as network credit, not money.
+  - A help page (questions and answers) was added.
+  - Terms of use and privacy policy pages were added, waiting for the texts.
+  - A role change now shows up when the user comes back to the app.
+- Still open:
+  - **Texts:** Karla sends the home page texts and the legal documents, and creates info@cofiblocks.com.
+  - **Batch report format:** Karla is looking for an export format.
+  - **WHH role:** a role for the foundation's field team that can see everything, assign roles and download data, separate from our admins.
+  - **Cavos approval window in English:** ask Cavos, then decide with Ethiopia.
+  - **Weight at each stage:** ask Ethiopia whether it is entered at every stage.
+  - **Batches on the home page:** move them higher (later).
+
 **27 November meeting with VoiceLedger:**
 
 - **Cooperative farmer IDs.** We have the selected cooperative's list, but not yet the permission to use it: the cooperative is still signing the data agreement. The decision is expected within a few days and will be pushed at the 30 November meeting.

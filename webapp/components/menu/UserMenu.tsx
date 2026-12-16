@@ -1,6 +1,7 @@
 'use client'
 
 import {
+  QuestionMarkCircleIcon,
   ArrowRightStartOnRectangleIcon,
   ShieldCheckIcon,
   UserGroupIcon,
@@ -48,6 +49,10 @@ export function UserMenu({
             <button onClick={go('/profile')} className="menu-item">
               <UserIcon className="h-5 w-5" />
               {t('user_menu.button_profile')}
+            </button>
+            <button onClick={go('/help')} className="menu-item">
+              <QuestionMarkCircleIcon className="h-5 w-5" />
+              {t('user_menu.button_help')}
             </button>
 
             {isAdmin && (

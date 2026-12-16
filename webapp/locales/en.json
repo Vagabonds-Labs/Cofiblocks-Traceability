@@ -169,14 +169,18 @@
     "button_logout": "Log out",
     "section_admin": "Admin",
     "manage_users": "Users & roles",
-    "manage_farmers": "Farmers"
+    "manage_farmers": "Farmers",
+    "button_help": "Help"
   },
   "footer": {
     "description": "Traceability for every coffee batch, from the farm to export. Verified on Stellar.",
     "links": "Links",
     "about": "About CofiBlocks",
     "contact": "Contact",
-    "trademark": "© {year} CofiBlocks"
+    "trademark": "© {year} CofiBlocks",
+    "help": "Help",
+    "terms": "Terms of use",
+    "privacy": "Privacy policy"
   },
   "home": {
     "meta_title": "CofiBlocks Traceability",
@@ -360,16 +364,18 @@
     "balance": "Balance:",
     "view_account": "View on Stellar Expert",
     "view_funding": "View funding transaction",
-    "current_balance": "Current balance",
+    "current_balance": "Network credit",
     "balance_unavailable": "Balance unavailable",
-    "testnet_hint": "Pilot balance on Stellar Testnet.",
+    "testnet_hint": "Test credit we give you so your account can record steps. It is not money and cannot be withdrawn.",
     "mainnet_hint": "Your balance on the Stellar network.",
     "refresh_error": "Could not refresh. Showing the last retrieved balance.",
     "refresh_balance": "Refresh balance",
     "address": "Stellar address",
     "copy_address": "Copy address",
     "address_copied": "Address copied",
-    "copy_error": "Could not copy. You can select and copy the address manually."
+    "copy_error": "Could not copy. You can select and copy the address manually.",
+    "section_title": "Your blockchain account",
+    "section_hint": "Technical details for support: address, network credit and transactions."
   },
   "stages": {
     "DELIVERED": "Delivered",
@@ -436,7 +442,7 @@
     "weight_label": "Weight on the scale",
     "photo_label": "Receipt photo",
     "photo_choose": "Take or choose a photo",
-    "photo_hint": "Only its fingerprint (hash) goes on Stellar.",
+    "photo_hint": "The photo stays on your phone; only its digital fingerprint is saved.",
     "notes_label": "Notes (optional)",
     "immutable_hint": "Weight and receipt can be recorded only once and cannot be changed afterwards.",
     "submit": "Sign and record",
@@ -475,7 +481,8 @@
     "event_received": "{kg} kg weighed at {center}",
     "event_stage": "{batch} moved to a new stage",
     "view_tx": "Transaction",
-    "event_delivered_confirmed": "{farmer} delivered {kg} kg at {center}"
+    "event_delivered_confirmed": "{farmer} delivered {kg} kg at {center}",
+    "tile_sold_kg": "kg sold"
   },
   "dashboard": {
     "title": "Three cooperatives. One coffee journey.",
@@ -507,7 +514,7 @@
     "no_recent_activity": "No activity in the latest pilot updates.",
     "view_selected": "View batches",
     "explore": "Explore cooperative",
-    "activity": "Around the cooperatives",
+    "activity": "Latest activity",
     "activity_hint": "Latest recorded steps · all cooperatives"
   },
   "deliveries": {
@@ -548,7 +555,7 @@
     "confirm_hint": "Nothing is recorded on Stellar until the farmer confirms. You can cancel it while it waits.",
     "submit": "Send to the farmer to confirm",
     "sending": "Sending…",
-    "sent": "{kg} kg sent to the farmer",
+    "sent": "{kg} kg delivery sent to the farmer to confirm",
     "sent_text": "{farmer} will be asked to confirm in the bot. Once confirmed and recorded, the delivery appears in Pending receptions for you to finalize.",
     "error_generic": "Something went wrong. Try again."
   },
@@ -622,7 +629,7 @@
       "file_hint": "PDF, photo, Excel or Word, up to 10 MB.",
       "too_large": "The file is larger than 10 MB.",
       "uploaded_hint": "Already uploaded. Sign to attach it to the batch.",
-      "hash_hint": "The file stays private; its fingerprint (hash) goes on Stellar so anyone can check it was not changed.",
+      "hash_hint": "The file stays private. Only its digital fingerprint is saved, so anyone can check it was not changed.",
       "submit": "Upload and sign",
       "done": "Document attached"
     }
@@ -644,5 +651,38 @@
     "processing_title": "Confirmations being recorded",
     "history_title": "Recent delivery history",
     "show_more": "Show more"
+  },
+  "legal": {
+    "pending": "This document is being finalized and will be published here soon.",
+    "terms": {
+      "title": "Terms of use"
+    },
+    "privacy": {
+      "title": "Privacy policy"
+    }
+  },
+  "help": {
+    "title": "Help",
+    "subtitle": "Questions and answers for the cooperatives, the union and the project team. Farmers use only the Telegram bot.",
+    "q_what": "What is this app for?",
+    "a_what": "It records each step of the pilot's coffee, from the farmer's delivery to the sale. Each step is signed by the person responsible for it and anyone can check it, without seeing personal data.",
+    "q_role": "How do I get my role?",
+    "a_role": "Sign in with Telegram or email. An administrator then assigns your role and your cooperative (and, for collectors, the collection center). Until then you can see the overview, but not the tasks.",
+    "q_role_missing": "I don't see my new role or my tasks",
+    "a_role_missing": "Leave the app and come back, or reload the page. If it still does not show, check that you signed in the same way as before: Telegram and email are separate accounts, and the role is given to one of them.",
+    "q_delivery": "How is a delivery recorded?",
+    "a_delivery": "1. The collector records the farmer, the collection center and the weight.\n2. The farmer confirms it in the Telegram bot. Only then is the batch created.\n3. The collector records the reception with a photo of the receipt.",
+    "q_stages": "Who moves a batch to the next stage?",
+    "a_stages": "• Industry Manager: washing, fermentation, drying and storage.\n• Store Keeper: transport to the union.\n• Export Manager: prepared for export and sold.\nYour home page lists the batches waiting for you.",
+    "q_approve": "What is the window that asks me to approve?",
+    "a_approve": "It comes from Cavos, the service that keeps your account safe. Each step you record is approved there, and it costs you nothing. For now that window is only in English.",
+    "q_cost": "Do I pay anything? What is XLM?",
+    "a_cost": "No. CofiBlocks pays the network fees. The XLM in your profile is test credit for the pilot so your account can work: it is not money and cannot be withdrawn.",
+    "q_documents": "What documents can I attach?",
+    "a_documents": "Photos or PDFs of up to 10 MB: receipts, quality reports, certificates, sales documents. The file stays private. Only its digital fingerprint is saved, so anyone can check it was not changed.",
+    "q_farmers": "Do farmers need this app?",
+    "a_farmers": "No. Farmers link their account, give consent, confirm deliveries and ask where their coffee is through the Telegram bot, with help from the project's facilitators.",
+    "q_contact": "Who do I contact if something does not work?",
+    "a_contact": "Tell the project's field team, who will pass it on to CofiBlocks. Say what you were doing and, if you can, send a screenshot."
   }
 }

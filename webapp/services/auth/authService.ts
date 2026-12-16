@@ -51,6 +51,15 @@ export class AuthService {
     return Boolean(this.storedUser);
   }
 
+  /**
+   * Keeps the stored copy in step with a fresh `/auth/me`, so the next page
+   * load does not start from an old role. No auth-change event: nothing about
+   * the session changed.
+   */
+  rememberUser(user: User) {
+    if (this.storedUser) this.storedUser = user;
+  }
+
   private setAuth(user: User) {
     // Access token is stored in HttpOnly cookie by backend
     // We only need to store user data

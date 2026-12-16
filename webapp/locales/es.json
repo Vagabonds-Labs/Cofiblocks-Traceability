@@ -169,14 +169,18 @@
     "button_logout": "Salir",
     "section_admin": "Administración",
     "manage_users": "Usuarios y roles",
-    "manage_farmers": "Caficultores"
+    "manage_farmers": "Caficultores",
+    "button_help": "Ayuda"
   },
   "footer": {
     "description": "Trazabilidad para cada lote de café, de la finca a la exportación. Verificada en Stellar.",
     "links": "Enlaces",
     "about": "Sobre CofiBlocks",
     "contact": "Contacto",
-    "trademark": "© {year} CofiBlocks"
+    "trademark": "© {year} CofiBlocks",
+    "help": "Ayuda",
+    "terms": "Términos de uso",
+    "privacy": "Política de privacidad"
   },
   "home": {
     "meta_title": "CofiBlocks Traceability",
@@ -360,16 +364,18 @@
     "balance": "Saldo:",
     "view_account": "Ver en Stellar Expert",
     "view_funding": "Ver la transacción de fondeo",
-    "current_balance": "Saldo actual",
+    "current_balance": "Crédito de red",
     "balance_unavailable": "Saldo no disponible",
-    "testnet_hint": "Saldo del piloto en Stellar Testnet.",
+    "testnet_hint": "Crédito de prueba que te damos para que tu cuenta pueda registrar pasos. No es dinero y no se puede retirar.",
     "mainnet_hint": "Tu saldo en la red Stellar.",
     "refresh_error": "No se pudo actualizar. Se muestra el último saldo consultado.",
     "refresh_balance": "Actualizar saldo",
     "address": "Dirección de Stellar",
     "copy_address": "Copiar dirección",
     "address_copied": "Dirección copiada",
-    "copy_error": "No se pudo copiar. Puedes seleccionar y copiar la dirección manualmente."
+    "copy_error": "No se pudo copiar. Puedes seleccionar y copiar la dirección manualmente.",
+    "section_title": "Tu cuenta en blockchain",
+    "section_hint": "Detalles técnicos para soporte: dirección, crédito de red y transacciones."
   },
   "stages": {
     "DELIVERED": "Entregado",
@@ -436,7 +442,7 @@
     "weight_label": "Peso en la balanza",
     "photo_label": "Foto del recibo",
     "photo_choose": "Tomar o elegir una foto",
-    "photo_hint": "Solo su huella (hash) va a Stellar.",
+    "photo_hint": "La foto se queda en tu teléfono; solo se guarda su huella digital.",
     "notes_label": "Notas (opcional)",
     "immutable_hint": "El peso y el recibo se registran una sola vez y no se pueden cambiar después.",
     "submit": "Firmar y registrar",
@@ -475,7 +481,8 @@
     "event_received": "Se pesaron {kg} kg en {center}",
     "event_stage": "{batch} pasó a una nueva etapa",
     "view_tx": "Transacción",
-    "event_delivered_confirmed": "{farmer} entregó {kg} kg en {center}"
+    "event_delivered_confirmed": "{farmer} entregó {kg} kg en {center}",
+    "tile_sold_kg": "kg vendidos"
   },
   "dashboard": {
     "title": "Tres cooperativas. Un mismo recorrido.",
@@ -507,7 +514,7 @@
     "no_recent_activity": "Sin actividad en las últimas novedades del piloto.",
     "view_selected": "Ver lotes",
     "explore": "Explorar cooperativa",
-    "activity": "Así avanzan las cooperativas",
+    "activity": "Actividad reciente",
     "activity_hint": "Últimos pasos registrados · todas las cooperativas"
   },
   "deliveries": {
@@ -548,7 +555,7 @@
     "confirm_hint": "No se registra nada en Stellar hasta que el caficultor confirme. Mientras espera, puedes cancelarla.",
     "submit": "Enviar al caficultor para que confirme",
     "sending": "Enviando…",
-    "sent": "{kg} kg enviados al caficultor",
+    "sent": "Entrega de {kg} kg enviada al caficultor para que la confirme",
     "sent_text": "Se le pedirá a {farmer} que confirme en el bot. Una vez confirmado y registrado, verás la entrega en Pendientes de finalizar.",
     "error_generic": "Algo salió mal. Inténtalo de nuevo."
   },
@@ -622,7 +629,7 @@
       "file_hint": "PDF, foto, Excel o Word, hasta 10 MB.",
       "too_large": "El archivo pesa más de 10 MB.",
       "uploaded_hint": "Ya está subido. Firma para adjuntarlo al lote.",
-      "hash_hint": "El archivo queda privado; su huella (hash) va a Stellar para que cualquiera compruebe que no cambió.",
+      "hash_hint": "El archivo queda privado. Solo se guarda su huella digital, para que cualquiera pueda comprobar que no cambió.",
       "submit": "Subir y firmar",
       "done": "Documento adjuntado"
     }
@@ -644,5 +651,38 @@
     "processing_title": "Confirmaciones en proceso",
     "history_title": "Historial reciente de entregas",
     "show_more": "Ver más"
+  },
+  "legal": {
+    "pending": "Este documento se está terminando y se publicará aquí pronto.",
+    "terms": {
+      "title": "Términos de uso"
+    },
+    "privacy": {
+      "title": "Política de privacidad"
+    }
+  },
+  "help": {
+    "title": "Ayuda",
+    "subtitle": "Preguntas y respuestas para las cooperativas, la unión y el equipo del proyecto. Los caficultores usan solo el bot de Telegram.",
+    "q_what": "¿Para qué sirve esta aplicación?",
+    "a_what": "Registra cada paso del café del piloto, desde la entrega del caficultor hasta la venta. Cada paso lo firma la persona responsable y cualquiera puede comprobarlo, sin ver datos personales.",
+    "q_role": "¿Cómo obtengo mi rol?",
+    "a_role": "Inicia sesión con Telegram o correo. Luego un administrador te asigna el rol y la cooperativa (y, a los recolectores, el centro de acopio). Mientras tanto puedes ver el resumen, pero no las tareas.",
+    "q_role_missing": "No veo mi nuevo rol ni mis tareas",
+    "a_role_missing": "Sal de la aplicación y vuelve, o recarga la página. Si sigue sin aparecer, revisa que entraste igual que antes: Telegram y correo son cuentas distintas, y el rol se asigna a una de ellas.",
+    "q_delivery": "¿Cómo se registra una entrega?",
+    "a_delivery": "1. El recolector registra el caficultor, el centro de acopio y el peso.\n2. El caficultor la confirma en el bot de Telegram. Solo entonces se crea el lote.\n3. El recolector registra la recepción con una foto del recibo.",
+    "q_stages": "¿Quién pasa un lote a la siguiente etapa?",
+    "a_stages": "• Industry Manager: lavado, fermentación, secado y almacenamiento.\n• Store Keeper: transporte a la unión.\n• Export Manager: preparado para exportar y vendido.\nTu página de inicio muestra los lotes que esperan por ti.",
+    "q_approve": "¿Qué es la ventana que me pide aprobar?",
+    "a_approve": "Viene de Cavos, el servicio que protege tu cuenta. Cada paso que registras se aprueba ahí y no te cuesta nada. Por ahora esa ventana solo está en inglés.",
+    "q_cost": "¿Pago algo? ¿Qué es XLM?",
+    "a_cost": "No. CofiBlocks paga las comisiones de la red. El XLM de tu perfil es crédito de prueba del piloto para que tu cuenta funcione: no es dinero y no se puede retirar.",
+    "q_documents": "¿Qué documentos puedo adjuntar?",
+    "a_documents": "Fotos o PDF de hasta 10 MB: recibos, informes de calidad, certificados, documentos de venta. El archivo queda privado. Solo se guarda su huella digital, para que cualquiera pueda comprobar que no cambió.",
+    "q_farmers": "¿Los caficultores necesitan esta aplicación?",
+    "a_farmers": "No. Los caficultores vinculan su cuenta, dan su consentimiento, confirman entregas y preguntan dónde está su café por el bot de Telegram, con ayuda de los facilitadores del proyecto.",
+    "q_contact": "¿A quién aviso si algo no funciona?",
+    "a_contact": "Avísale al equipo de campo del proyecto, que se lo pasará a CofiBlocks. Cuenta qué estabas haciendo y, si puedes, manda una captura de pantalla."
   }
 }

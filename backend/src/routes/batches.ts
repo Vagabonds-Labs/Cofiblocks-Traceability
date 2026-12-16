@@ -80,10 +80,12 @@ router.get('/export.csv', authenticate, validate(exportBatchesSchema), async (re
 
 /**
  * GET /api/batches/summary — the pilot at a glance: farmers, batches per
- * stage, kg received, per cooperative, and the latest on-chain steps.
+ * stage, kg received and sold, per cooperative, and the latest on-chain
+ * steps. Public, for the landing page: only counts and pseudonymous IDs that
+ * are already on Stellar.
  */
-router.get('/summary', authenticate, async (req: Request, res: Response) => {
-  const summary = await BatchesService.getSummary(viewer(req));
+router.get('/summary', async (_req: Request, res: Response) => {
+  const summary = await BatchesService.getSummary();
   successResponse(res, { summary });
 });
 

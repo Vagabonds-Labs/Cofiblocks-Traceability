@@ -147,6 +147,12 @@ function Landing() {
           ))}
         </ol>
       </section>
+
+      {/* Public overview: counts and pseudonymous steps already on Stellar.
+          The batches stay behind sign-in. */}
+      <div className="app-container mt-14">
+        <PilotSummary refreshKey={0} ownCoopId={null} selectedCoopId="" />
+      </div>
     </main>
   )
 }

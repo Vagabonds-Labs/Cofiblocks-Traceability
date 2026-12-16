@@ -170,6 +170,8 @@ export interface PilotSummary {
   farmers: { total: number; linked: number; consented: number }
   batches: { total: number; byStage: Partial<Record<BatchStage, number>> }
   receivedKg: number
+  /** Latest known weight of the sold batches. */
+  soldKg: number
   cooperatives: {
     id: string
     code: string
@@ -178,6 +180,8 @@ export interface PilotSummary {
     farmersLinked: number
     batches: number
     receivedKg: number
+  /** Latest known weight of the sold batches. */
+  soldKg: number
     collectionCenters: number
     byStage: Partial<Record<BatchStage, number>>
   }[]
