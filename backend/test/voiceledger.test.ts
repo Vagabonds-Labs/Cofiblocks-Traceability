@@ -90,12 +90,84 @@ describe('farmer.linked', () => {
     expect(onChain.calls.length - before).toBe(1);
   });
 
+  it("returns the farmer's name from the cooperative's list", async () => {
+    const farmer = await makeFarmer();
+    const res = await link(farmer.coopFarmerId);
+    expect(res.status).toBe(200);
+    expect(res.body.result.farmer_name).toBe('Test farmer');
+  });
+
   it('refuses a farmer already linked to another Telegram account', async () => {
     const farmer = await makeFarmer();
     expect((await link(farmer.coopFarmerId)).status).toBe(200);
     const res = await link(farmer.coopFarmerId);
     expect(res.status).toBe(409);
     expect(res.body.error.code).toBe('FARMER_REF_TAKEN');
+  });
+});
+
+describe('farmer.unlinked', () => {
+  const unlink = (farmerRef: string, telegram: string) =>
+    voiceLedgerEvent('farmer.unlinked', { farmer_ref: farmerRef, telegram_user_id: telegram });
+
+  it('releases a wrong link so the account can be linked to the right ID', async () => {
+    const wrong = await makeFarmer();
+    const right = await makeFarmer();
+    const telegram = telegramId();
+    expect((await link(wrong.coopFarmerId, telegram)).status).toBe(200);
+    expect((await link(right.coopFarmerId, telegram)).body.error.code).toBe('TELEGRAM_ALREADY_LINKED');
+
+    const res = await unlink(`KK-${wrong.coopFarmerId}`, telegram);
+    expect(res.status, JSON.stringify(res.body)).toBe(200);
+    expect(res.body.result).toEqual({ farmer_ref: `KK-${wrong.coopFarmerId}`, already_unlinked: false });
+
+    const relinked = await link(right.coopFarmerId, telegram);
+    expect(relinked.status).toBe(200);
+    expect(relinked.body.result.farmer_ref).toBe(`KK-${right.coopFarmerId}`);
+
+    // A second "Not me" for the released ID changes nothing.
+    expect((await unlink(`KK-${wrong.coopFarmerId}`, telegram)).body.result.already_unlinked).toBe(true);
+  });
+
+  it('linking the released ID again reuses its on-chain registration', async () => {
+    const farmer = await makeFarmer();
+    const wrongAccount = telegramId();
+    const first = await link(farmer.coopFarmerId, wrongAccount);
+    expect(first.status).toBe(200);
+    expect((await unlink(`KK-${farmer.coopFarmerId}`, wrongAccount)).status).toBe(200);
+
+    const before = onChain.calls.length;
+    const again = await link(farmer.coopFarmerId, telegramId());
+    expect(again.status).toBe(200);
+    expect(again.body.result.tx_hash).toBe(first.body.result.tx_hash);
+    expect(onChain.calls.length).toBe(before);
+  });
+
+  it('refuses another Telegram account', async () => {
+    const farmer = await makeFarmer();
+    expect((await link(farmer.coopFarmerId)).status).toBe(200);
+    const res = await unlink(`KK-${farmer.coopFarmerId}`, telegramId());
+    expect(res.status).toBe(409);
+    expect(res.body.error.code).toBe('TELEGRAM_MISMATCH');
+  });
+
+  it('refuses after the farmer accepted the consent', async () => {
+    const farmer = await makeFarmer();
+    const telegram = telegramId();
+    expect((await link(farmer.coopFarmerId, telegram)).status).toBe(200);
+    const consent = await voiceLedgerEvent('farmer.consent', {
+      farmer_ref: `KK-${farmer.coopFarmerId}`,
+      consent_version: '2026-11-v1',
+      language: 'om',
+      accepted: true,
+      answered_at: new Date().toISOString(),
+      declarations: { data_processing: true, no_deforestation_since_2020_12_31: true, information_is_accurate: true },
+    });
+    expect(consent.status, JSON.stringify(consent.body)).toBe(200);
+
+    const res = await unlink(`KK-${farmer.coopFarmerId}`, telegram);
+    expect(res.status).toBe(409);
+    expect(res.body.error.code).toBe('CONSENT_ALREADY_GIVEN');
   });
 });
 

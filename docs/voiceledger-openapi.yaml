@@ -32,6 +32,7 @@ paths:
             schema:
               oneOf:
                 - $ref: '#/components/schemas/FarmerLinkedEvent'
+                - $ref: '#/components/schemas/FarmerUnlinkedEvent'
                 - $ref: '#/components/schemas/FarmerConsentEvent'
                 - $ref: '#/components/schemas/FarmerProfileEvent'
                 - $ref: '#/components/schemas/DeliveryConfirmationEvent'
@@ -40,6 +41,7 @@ paths:
                 propertyName: type
                 mapping:
                   farmer.linked: '#/components/schemas/FarmerLinkedEvent'
+                  farmer.unlinked: '#/components/schemas/FarmerUnlinkedEvent'
                   farmer.consent: '#/components/schemas/FarmerConsentEvent'
                   farmer.profile: '#/components/schemas/FarmerProfileEvent'
                   delivery.confirmation: '#/components/schemas/DeliveryConfirmationEvent'
@@ -51,6 +53,12 @@ paths:
                   type: farmer.linked
                   occurred_at: '2026-11-23T09:30:00Z'
                   data: { coop_code: KK, farmer_id: ID001, telegram_user_id: '123456789', language: om }
+              farmer.unlinked:
+                summary: The farmer answered "Not me" right after linking
+                value:
+                  event_id: 1f2e3d4c-5b6a-4798-8a9b-0c1d2e3f4a5b
+                  type: farmer.unlinked
+                  data: { farmer_ref: KK-ID010, telegram_user_id: '123456789', confirmed_by_telegram_user_id: '987654321' }
               farmer.consent:
                 value:
                   event_id: 3c1d0b7a-62a4-4a0f-8f5e-1d2a9b9c6e01
@@ -107,6 +115,7 @@ paths:
                   result:
                     oneOf:
                       - $ref: '#/components/schemas/FarmerLinkedResult'
+                      - $ref: '#/components/schemas/FarmerUnlinkedResult'
                       - $ref: '#/components/schemas/FarmerConsentResult'
                       - $ref: '#/components/schemas/FarmerProfileResult'
                       - $ref: '#/components/schemas/DeliveryConfirmationResult'
@@ -320,11 +329,40 @@ components:
       allOf:
         - $ref: '#/components/schemas/TxResult'
         - type: object
-          required: [farmer_ref, coop_code, already_linked]
+          required: [farmer_ref, farmer_name, coop_code, already_linked]
           properties:
             farmer_ref: { $ref: '#/components/schemas/FarmerRef' }
+            farmer_name:
+              type: [string, 'null']
+              description: Name on the cooperative's list, for the bot's "Is this your account?" check. Do not store it.
             coop_code: { type: string }
             already_linked: { type: boolean }
+
+    FarmerUnlinkedEvent:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          properties:
+            type: { const: farmer.unlinked }
+            data:
+              type: object
+              required: [farmer_ref, telegram_user_id]
+              properties:
+                farmer_ref: { $ref: '#/components/schemas/FarmerRef' }
+                telegram_user_id:
+                  type: string
+                  pattern: '^\d{1,20}$'
+                  description: The Telegram account to release; it must be the one linked to `farmer_ref`.
+                confirmed_by_telegram_user_id:
+                  type: [string, 'null']
+                  pattern: '^\d{1,20}$'
+                  description: Facilitator present, if any. Stored with the event; not checked.
+    FarmerUnlinkedResult:
+      type: object
+      required: [farmer_ref, already_unlinked]
+      properties:
+        farmer_ref: { $ref: '#/components/schemas/FarmerRef' }
+        already_unlinked: { type: boolean, description: '`true` if the farmer was not linked anymore.' }
 
     FarmerConsentEvent:
       allOf:

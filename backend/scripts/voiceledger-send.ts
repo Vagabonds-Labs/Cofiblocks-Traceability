@@ -5,6 +5,7 @@
  *   npm run voiceledger:send -- farmer.linked '{"coop_code":"KK","farmer_id":"ID001","telegram_user_id":"123456789"}'
  *   npm run voiceledger:send -- farmer.linked '<data>' --event-id my-id   # retry an event
  *   npm run voiceledger:send -- --status my-id                           # check an event
+ *   npm run voiceledger:send -- --batches KK-DEMO001                     # batches and pending proposals
  *
  * Uses VOICELEDGER_WEBHOOK_SECRET from .env and API_URL (default
  * http://localhost:4000).
@@ -26,8 +27,11 @@ async function main() {
   const timestamp = String(Math.floor(Date.now() / 1000));
 
   const statusId = option('--status');
-  if (statusId) {
-    const path = `/api/integrations/voiceledger/events/${encodeURIComponent(statusId)}`;
+  const batchesOf = option('--batches');
+  if (statusId || batchesOf) {
+    const path = statusId
+      ? `/api/integrations/voiceledger/events/${encodeURIComponent(statusId)}`
+      : `/api/integrations/voiceledger/farmers/${encodeURIComponent(batchesOf!)}/batches`;
     const res = await fetch(`${api}${path}`, {
       headers: {
         'X-VoiceLedger-Timestamp': timestamp,

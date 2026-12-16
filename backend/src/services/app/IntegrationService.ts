@@ -10,6 +10,7 @@ import {
   farmerConsentSchema,
   farmerLinkedSchema,
   farmerProfileSchema,
+  farmerUnlinkedSchema,
   integrationEventSchema,
 } from '@/schemas/integrationSchemas';
 import * as DeliveriesService from '@/services/app/DeliveriesService';
@@ -56,6 +57,10 @@ const HANDLERS = new Map<string, Handler>([
       language: parsed.language,
     });
     return { ...result };
+  }],
+  ['farmer.unlinked', async (data) => {
+    const parsed = parse('farmer.unlinked', farmerUnlinkedSchema, data);
+    return { ...(await FarmersService.unlinkFarmerFromIntegration({ farmerRef: parsed.farmer_ref, telegramUserId: parsed.telegram_user_id })) };
   }],
   ['farmer.consent', async (data, ctx) => ({
     ...(await FarmerDataService.recordConsent(ctx, parse('farmer.consent', farmerConsentSchema, data))),

@@ -310,6 +310,8 @@ export async function findFarmerByTelegramUser(telegramUserId: bigint) {
 
 export interface IntegrationLinkResult {
   farmer_ref: string;
+  /** Name on the cooperative's list, so the bot can ask "Is this your account?". */
+  farmer_name: string | null;
   coop_code: string;
   /** `register_farmer` transaction, signed by the farmer agent. */
   tx_hash: string;
@@ -402,11 +404,72 @@ export async function linkFarmerFromIntegration(params: {
   logger.info({ farmerId: farmer.id, farmerRef, txHash }, 'Linked farmer from VoiceLedger');
   return {
     farmer_ref: farmerRef,
+    farmer_name: farmer.fullName,
     coop_code: coop.code,
     tx_hash: txHash,
     explorer_url: `${getExplorerBaseURL()}/tx/${txHash}`,
     already_linked: alreadyLinked,
   };
+}
+
+export interface IntegrationUnlinkResult {
+  farmer_ref: string;
+  /** `true` if the farmer was not linked to any Telegram account anymore. */
+  already_unlinked: boolean;
+}
+
+/**
+ * Releases a wrong link (the farmer answered "Not me" in the bot), so the
+ * facilitator can link that Telegram account to the right ID.
+ *
+ * Only before the farmer has accepted the consent: after that, the consent is
+ * on chain under this `farmer_ref` and the cooperative has to resolve it. The
+ * on-chain registration stays: it only says that this ID, which is on the
+ * cooperative's list, exists. Linking the same ID again reuses it.
+ */
+export async function unlinkFarmerFromIntegration(params: {
+  farmerRef: string;
+  telegramUserId: bigint;
+}): Promise<IntegrationUnlinkResult> {
+  const dash = params.farmerRef.indexOf('-');
+  const farmer = await prisma.farmer.findFirst({
+    where: {
+      coopFarmerId: params.farmerRef.slice(dash + 1),
+      organization: { code: params.farmerRef.slice(0, dash), kind: 'COOPERATIVE' },
+    },
+    include: { consents: { where: { accepted: true }, select: { id: true }, take: 1 } },
+  });
+  if (!farmer) {
+    throw new HttpException(404, `No farmer with farmer_ref ${params.farmerRef}`, 'FARMER_NOT_FOUND');
+  }
+  if (farmer.telegramUserId === null) {
+    return { farmer_ref: params.farmerRef, already_unlinked: true };
+  }
+  if (farmer.telegramUserId !== params.telegramUserId) {
+    throw new HttpException(
+      409,
+      `Farmer ${params.farmerRef} is linked to another Telegram account`,
+      'TELEGRAM_MISMATCH'
+    );
+  }
+  if (farmer.consents.length > 0 || farmer.consentAt) {
+    throw new HttpException(
+      409,
+      `Farmer ${params.farmerRef} already accepted the consent: the cooperative has to resolve the link`,
+      'CONSENT_ALREADY_GIVEN'
+    );
+  }
+
+  // Only if it is still this same link (a concurrent link or consent wins).
+  const { count } = await prisma.farmer.updateMany({
+    where: { id: farmer.id, telegramUserId: params.telegramUserId, consentAt: null },
+    data: { telegramUserId: null, telegramUsername: null, linkedAt: null, status: FarmerStatus.PRELOADED },
+  });
+  if (count === 0) {
+    throw new HttpException(409, `The link of ${params.farmerRef} changed; check it again`, 'LINK_CHANGED');
+  }
+  logger.info({ farmerId: farmer.id, farmerRef: params.farmerRef }, 'Unlinked farmer from VoiceLedger');
+  return { farmer_ref: params.farmerRef, already_unlinked: false };
 }
 
 function registrationPending(): HttpException {

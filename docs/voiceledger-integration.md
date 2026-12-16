@@ -11,6 +11,7 @@
 - **Consent is required** before profile and deliveries (`409 CONSENT_REQUIRED`), and only an acceptance of every declaration counts.
 - **`occurred_at`** of a delivery event is the delivery date: keep the original value when retrying.
 - Results, error codes and `503 TRANSACTION_PENDING` are now documented for every event.
+- **11 December:** `farmer.linked` returns `farmer_name` for the bot's "Is this your account?" check, and the new [`farmer.unlinked`](#farmerunlinked--implemented) releases a wrong link before consent.
 
 ## Pilot scope
 
@@ -254,6 +255,7 @@ The farmer was validated against their cooperative's list (see [Linking a farmer
 ```json
 {
   "farmer_ref": "KK-ID001",
+  "farmer_name": "Abebe Bikila",
   "coop_code": "KK",
   "tx_hash": "c511e6a2…683c",
   "explorer_url": "https://stellar.expert/explorer/testnet/tx/c511e6a2…683c",
@@ -261,15 +263,46 @@ The farmer was validated against their cooperative's list (see [Linking a farmer
 }
 ```
 
-Store `farmer_ref` for the Telegram account. Sending `farmer.linked` again for an already linked farmer and the same Telegram account returns the same `tx_hash` with `already_linked: true`, so it is safe to repeat.
+Store `farmer_ref` for the Telegram account. `farmer_name` is the name on the cooperative's list (`null` if the list has none): show it to the farmer right after linking ("Welcome, Abebe Bikila (ID001)! Is this your account?"), without storing it. If they answer "Not me", send [`farmer.unlinked`](#farmerunlinked--implemented). Sending `farmer.linked` again for an already linked farmer and the same Telegram account returns the same `tx_hash` with `already_linked: true`, so it is safe to repeat.
 
 | Error code | HTTP | Meaning for the bot |
 |---|---|---|
 | `COOP_NOT_FOUND` | 404 | Unknown cooperative code. |
 | `FARMER_NOT_FOUND` | 404 | The ID is not on that cooperative's list. The cooperative member helping with onboarding should check the list; do not let the farmer keep guessing IDs. |
 | `FARMER_REF_TAKEN` | 409 | That ID is already linked to another Telegram account: the cooperative has to resolve it. |
-| `TELEGRAM_ALREADY_LINKED` | 409 | This Telegram account is already linked to another farmer: the cooperative has to resolve it. |
+| `TELEGRAM_ALREADY_LINKED` | 409 | This Telegram account is already linked to another farmer. Before consent, release that link with `farmer.unlinked`; after it, the cooperative has to resolve it. |
 | `INVALID_PAYLOAD` | 400 | A field is missing or invalid (see `details`). |
+
+### `farmer.unlinked` — implemented
+
+The farmer answered "Not me" to the confirmation right after linking: the facilitator picked the wrong ID. We release the link so the facilitator can link that Telegram account to the right ID with a new code.
+
+```json
+{
+  "farmer_ref": "KK-ID010",
+  "telegram_user_id": "123456789",
+  "confirmed_by_telegram_user_id": "987654321"
+}
+```
+
+- `telegram_user_id` must be the account linked to `farmer_ref`. `confirmed_by_telegram_user_id` is optional and stored with the event.
+- Only **before the farmer accepts the consent**. After that, the consent is on chain under that `farmer_ref`, so the cooperative resolves it with us.
+- Nothing is undone on chain, and nothing needs to be: linking only registered the pseudonymous ID, which is on the cooperative's list anyway. When that ID is linked again, the same registration is reused.
+
+`result`:
+
+```json
+{ "farmer_ref": "KK-ID010", "already_unlinked": false }
+```
+
+`already_unlinked` is `true` if the farmer was no longer linked, so it is safe to repeat.
+
+| Error code | HTTP | Meaning for the bot |
+|---|---|---|
+| `FARMER_NOT_FOUND` | 404 | Unknown `farmer_ref`. |
+| `TELEGRAM_MISMATCH` | 409 | That `farmer_ref` is linked to another Telegram account. |
+| `CONSENT_ALREADY_GIVEN` | 409 | The farmer already accepted the consent: the cooperative has to resolve the link. |
+| `LINK_CHANGED` | 409 | The link changed while we processed it: read the farmer's state again. |
 
 ### `farmer.consent` — implemented
 

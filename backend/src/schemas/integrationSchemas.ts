@@ -40,6 +40,20 @@ const farmerRefSchema = z
   .regex(/^[A-Za-z]{1,16}-\S+$/, 'Expected <COOP_CODE>-<farmer ID>, as returned by farmer.linked')
   .transform((value) => value.toUpperCase());
 
+/**
+ * `farmer.unlinked`: the farmer said the linked account is not theirs ("Not
+ * me"), so the Telegram account is released and can be linked to the right ID.
+ */
+export const farmerUnlinkedSchema = z.object({
+  farmer_ref: farmerRefSchema,
+  /** The Telegram account to release; it must be the one linked to `farmer_ref`. */
+  telegram_user_id: z
+    .union([z.string().regex(/^\d{1,20}$/), z.number().int().positive()])
+    .transform((value) => BigInt(value)),
+});
+
+export type FarmerUnlinkedData = z.infer<typeof farmerUnlinkedSchema>;
+
 /** Optional evidence of what the farmer said, stored off chain. */
 const voiceEvidence = {
   transcript: z.string().max(4000).nullish(),
