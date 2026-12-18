@@ -29,7 +29,10 @@ const handleHttpException = (error: HttpException, requestId: string) => {
     response.stack = error.stack;
   }
 
-  logger.warn(`HttpException(${error.statusCode}): ${JSON.stringify(response)}`);
+  // 5xx are logged with their stack by `logServerError`.
+  if (error.statusCode < 500) {
+    logger.warn(`HttpException(${error.statusCode}): ${JSON.stringify(response)}`);
+  }
 
   return response;
 };
@@ -80,8 +83,21 @@ const handleUnknownError = (error: Error, requestId: string) => {
     };
   }
 
-  logger.error(`Unhandled error: ${JSON.stringify(response)}`);
   return response;
+};
+
+/**
+ * Logs a server-side failure with the error itself (message, stack, cause) and
+ * the request it happened in. The response stays generic in production, so
+ * this log is the only place where the cause can be found.
+ */
+const logServerError = (error: unknown, req: Request, requestId: string, code: string) => {
+  const path = req.originalUrl.split("?")[0];
+  const message = error instanceof Error ? error.message : String(error);
+  logger.error(
+    { err: error, requestId, code, method: req.method, path },
+    `${code} on ${req.method} ${path}: ${message}`
+  );
 };
 
 function makePrismaErrorResponse(
@@ -149,6 +165,7 @@ export const errorHandlerMiddleware = (
 
   if (error instanceof HttpException) {
     const response = handleHttpException(error, requestId);
+    if (error.statusCode >= 500) logServerError(error, req, requestId, error.code);
     return res.status(error.statusCode).json(response);
   }
 
@@ -159,7 +176,8 @@ export const errorHandlerMiddleware = (
 
   if (error instanceof PrismaClientKnownRequestError) {
     const response = makePrismaErrorResponse(error, requestId);
-    logger.warn(`Prisma error: ${JSON.stringify(response)}`);
+    if (response.status >= 500) logServerError(error, req, requestId, `PRISMA_${error.code}`);
+    else logger.warn(`Prisma error: ${JSON.stringify(response)}`);
     return res.status(response.status).json(response.body);
   }
 
@@ -191,5 +209,6 @@ export const errorHandlerMiddleware = (
   // ------------------------------
   const err = error as Error;
   const response = handleUnknownError(err, requestId);
+  logServerError(error, req, requestId, response.code);
   return res.status(500).json(response);
 };
