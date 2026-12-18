@@ -472,15 +472,13 @@ components:
       description: Sent by CofiBlocks in `delivery.proposed`.
     BatchStage:
       type: string
+      description: In order. WASHING covers washing and fermentation; DRYING, drying and storage.
       enum:
         - DELIVERED
         - RECEIVED
         - WASHING
-        - FERMENTATION
         - DRYING
-        - STORAGE
         - IN_TRANSPORT_TO_UNION
-        - PREPARED_WITH_EXPORTABLE_BAG
         - SOLD
     WeightKg:
       type: number

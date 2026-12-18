@@ -27,7 +27,7 @@ const deployments: Record<string, NetworkDeployment> = {
     rpcUrl: 'https://soroban-testnet.stellar.org',
     Traceability: {
       contract: 'Traceability',
-      address: 'CC4ZL3I3IDG5BNBBH4XRRM2CWG6VZHJEND2SAHLCY7ISMUEWIG5TW524',
+      address: 'CAHWA6VAVJFCTCV3QTEAIK3TXKD6LY4WRZTHLIALKCP72CVHWJU6RLEM',
     },
   },
   mainnet: {

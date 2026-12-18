@@ -11,6 +11,7 @@
 - **Consent is required** before profile and deliveries (`409 CONSENT_REQUIRED`), and only an acceptance of every declaration counts.
 - **`occurred_at`** of a delivery event is the delivery date: keep the original value when retrying.
 - Results, error codes and `503 TRANSACTION_PENDING` are now documented for every event.
+- **17 December:** fewer stages. `WASHING` now covers washing and fermentation, `DRYING` covers drying and storage, and the union goes from `IN_TRANSPORT_TO_UNION` straight to `SOLD`; `FERMENTATION`, `STORAGE` and `PREPARED_WITH_EXPORTABLE_BAG` are gone (see [A farmer's batches](#a-farmers-batches--implemented)). Staging was reset: link the test farmers again.
 - **11 December:** `farmer.linked` returns `farmer_name` for the bot's "Is this your account?" check, and the new [`farmer.unlinked`](#farmerunlinked--implemented) releases a wrong link before consent.
 
 ## Pilot scope
@@ -555,18 +556,15 @@ For "where is my coffee?": the farmer's latest batches with their current stage,
 - `pending_proposals` also lets the bot catch up if it missed a `delivery.proposed` webhook.
 - An unknown `farmer_ref` answers `404` with `FARMER_NOT_FOUND`, in the same `error` format as the events.
 
-Stages, in order:
+Stages, in order (as agreed with Ethiopia on 17 December 2026):
 
 | `stage` | Plain meaning for the farmer |
 |---|---|
 | `DELIVERED` | Delivered at the collection center and confirmed by the farmer |
 | `RECEIVED` | Weighed and received by the cooperative |
-| `WASHING` | Being washed |
-| `FERMENTATION` | Fermenting |
-| `DRYING` | Drying |
-| `STORAGE` | In the cooperative's store |
+| `WASHING` | Being washed and fermented |
+| `DRYING` | Drying, then stored at the cooperative |
 | `IN_TRANSPORT_TO_UNION` | On its way to the union |
-| `PREPARED_WITH_EXPORTABLE_BAG` | Bagged for export |
 | `SOLD` | Sold |
 
 ## Webhooks to VoiceLedger

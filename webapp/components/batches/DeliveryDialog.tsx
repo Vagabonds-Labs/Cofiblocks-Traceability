@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { ApiError } from '@/lib/api'
 import { deliveriesService } from '@/services/api/deliveries'
 import type { CollectionCenter, Delivery, DeliveryFarmer } from '@/types/traceability'
+import { parseKg } from '@/utils/formatting'
 
 import { DialogShell } from './DialogShell'
 
@@ -59,7 +60,7 @@ export function DeliveryDialog({
     }
   }, [search])
 
-  const weightKg = Number(weight.replace(',', '.'))
+  const weightKg = parseKg(weight)
   const deliveredAt = useMemo(() => new Date(when), [when])
   const validDate = Number.isFinite(deliveredAt.getTime()) && deliveredAt.getTime() <= Date.now() + 5 * 60_000
   const valid =

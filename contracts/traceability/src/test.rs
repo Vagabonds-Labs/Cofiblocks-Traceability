@@ -460,11 +460,8 @@ fn full_journey_to_the_sale() {
 
     let steps = [
         (Stage::Washing, &industry),
-        (Stage::Fermentation, &industry),
         (Stage::Drying, &industry),
-        (Stage::Storage, &store),
         (Stage::InTransportToUnion, &store),
-        (Stage::PreparedWithExportableBag, &export),
         (Stage::Sold, &export),
     ];
     for (i, (stage, actor)) in steps.iter().enumerate() {
@@ -473,13 +470,13 @@ fn full_journey_to_the_sale() {
 
     let batch = s.client.get_batch(&id);
     assert_eq!(batch.stage, Stage::Sold);
-    assert_eq!(batch.history.len(), 9);
-    assert_eq!(batch.history.get(8).unwrap().actor, export);
+    assert_eq!(batch.history.len(), 6);
+    assert_eq!(batch.history.get(5).unwrap().actor, export);
 }
 
 /// Permission case: a stage goes backwards or skips ahead.
 #[test]
-fn fermentation_can_be_skipped_and_nothing_else() {
+fn stages_cannot_be_skipped_or_repeated() {
     let s = Setup::new();
     let id = s.received_batch("L1");
     let industry = s.staff(Role::IndustryManager, COOP_A);
@@ -489,7 +486,6 @@ fn fermentation_can_be_skipped_and_nothing_else() {
         Err(Ok(Error::InvalidTransition))
     );
     s.client.advance_stage(&industry, &id, &Stage::Washing, &s.hash(4));
-    // Washing → Drying skips Fermentation: allowed.
     s.client.advance_stage(&industry, &id, &Stage::Drying, &s.hash(5));
 
     // No going back and no repeating a stage.
@@ -536,17 +532,6 @@ fn each_stage_is_moved_by_its_role() {
             Err(Ok(Error::Unauthorized))
         );
     }
-}
-
-#[test]
-fn storage_can_be_set_by_the_industry_manager() {
-    let s = Setup::new();
-    let id = s.received_batch("L1");
-    let industry = s.staff(Role::IndustryManager, COOP_A);
-    s.client.advance_stage(&industry, &id, &Stage::Washing, &s.hash(4));
-    s.client.advance_stage(&industry, &id, &Stage::Drying, &s.hash(5));
-    s.client.advance_stage(&industry, &id, &Stage::Storage, &s.hash(6));
-    assert_eq!(s.client.get_batch(&id).stage, Stage::Storage);
 }
 
 #[test]

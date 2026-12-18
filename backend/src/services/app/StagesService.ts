@@ -22,20 +22,15 @@ const STAGE_ORDER = Object.values(BatchStage);
 /** Who can move a batch to each stage with `advance_stage`. */
 const STAGE_ROLES: Partial<Record<BatchStage, StaffRole[]>> = {
   WASHING: [StaffRole.INDUSTRY_MANAGER],
-  FERMENTATION: [StaffRole.INDUSTRY_MANAGER],
   DRYING: [StaffRole.INDUSTRY_MANAGER],
-  STORAGE: [StaffRole.INDUSTRY_MANAGER, StaffRole.STORE_KEEPER],
   IN_TRANSPORT_TO_UNION: [StaffRole.STORE_KEEPER],
-  PREPARED_WITH_EXPORTABLE_BAG: [StaffRole.EXPORT_MANAGER],
   SOLD: [StaffRole.EXPORT_MANAGER],
 };
 
-/** The stages that can come right after `stage`. Fermentation is optional until Ethiopia confirms it. */
+/** The stages that can come right after `stage`: one at a time. */
 export function nextStages(stage: BatchStage): BatchStage[] {
   const next = STAGE_ORDER[STAGE_ORDER.indexOf(stage) + 1];
-  const result = next ? [next] : [];
-  if (stage === BatchStage.WASHING) result.push(BatchStage.DRYING);
-  return result;
+  return next ? [next] : [];
 }
 
 export function roleAllows(role: StaffRole | null | undefined, stage: BatchStage): boolean {

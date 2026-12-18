@@ -37,7 +37,7 @@ describe('GET /api/batches/summary', () => {
     // No stage weight: the reception weight counts.
     await makeBatch('KK', BatchStage.SOLD);
     // Not sold yet: not counted.
-    await makeBatch('KK', BatchStage.STORAGE);
+    await makeBatch('KK', BatchStage.IN_TRANSPORT_TO_UNION);
 
     const after = await summary();
     expect(after.soldKg - before.soldKg).toBeCloseTo(18.5);

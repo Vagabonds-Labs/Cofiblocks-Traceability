@@ -57,11 +57,8 @@ export const BATCH_STAGES = [
   'DELIVERED',
   'RECEIVED',
   'WASHING',
-  'FERMENTATION',
   'DRYING',
-  'STORAGE',
   'IN_TRANSPORT_TO_UNION',
-  'PREPARED_WITH_EXPORTABLE_BAG',
   'SOLD',
 ] as const
 

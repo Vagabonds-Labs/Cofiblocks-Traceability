@@ -458,15 +458,14 @@ enum StaffRole {
 }
 
 /// Batch stages. Same names and order as the contract's `Stage` enum.
+/// Batch stages, in order. Same as the contract's `Stage`. `WASHING` covers
+/// washing and fermentation; `DRYING`, drying and storage.
 enum BatchStage {
   DELIVERED
   RECEIVED
   WASHING
-  FERMENTATION
   DRYING
-  STORAGE
   IN_TRANSPORT_TO_UNION
-  PREPARED_WITH_EXPORTABLE_BAG
   SOLD
 }
 

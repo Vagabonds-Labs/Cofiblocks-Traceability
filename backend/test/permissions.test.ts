@@ -118,28 +118,28 @@ const ENDPOINTS: Endpoint[] = [
       api().post(`/api/batches/${(await makeBatch('KK', BatchStage.RECEIVED)).id}/stage/prepare`).set(h).send({ stage: 'WASHING' }),
   },
   {
-    name: 'POST /api/batches/:id/stage/prepare (DRYING → STORAGE)',
-    allowed: ['INDUSTRY_MANAGER', 'STORE_KEEPER'],
+    name: 'POST /api/batches/:id/stage/prepare (WASHING → DRYING)',
+    allowed: ['INDUSTRY_MANAGER'],
     send: async (h) =>
-      api().post(`/api/batches/${(await makeBatch('KK', BatchStage.DRYING)).id}/stage/prepare`).set(h).send({ stage: 'STORAGE' }),
+      api().post(`/api/batches/${(await makeBatch('KK', BatchStage.WASHING)).id}/stage/prepare`).set(h).send({ stage: 'DRYING' }),
   },
   {
-    name: 'POST /api/batches/:id/stage/prepare (STORAGE → IN_TRANSPORT_TO_UNION)',
+    name: 'POST /api/batches/:id/stage/prepare (DRYING → IN_TRANSPORT_TO_UNION)',
     allowed: ['STORE_KEEPER'],
     send: async (h) =>
       api()
-        .post(`/api/batches/${(await makeBatch('KK', BatchStage.STORAGE)).id}/stage/prepare`)
+        .post(`/api/batches/${(await makeBatch('KK', BatchStage.DRYING)).id}/stage/prepare`)
         .set(h)
         .send({ stage: 'IN_TRANSPORT_TO_UNION' }),
   },
   {
-    name: 'POST /api/batches/:id/stage/prepare (IN_TRANSPORT_TO_UNION → PREPARED_WITH_EXPORTABLE_BAG)',
+    name: 'POST /api/batches/:id/stage/prepare (IN_TRANSPORT_TO_UNION → SOLD)',
     allowed: ['EXPORT_MANAGER'],
     send: async (h) =>
       api()
         .post(`/api/batches/${(await makeBatch('KK', BatchStage.IN_TRANSPORT_TO_UNION)).id}/stage/prepare`)
         .set(h)
-        .send({ stage: 'PREPARED_WITH_EXPORTABLE_BAG' }),
+        .send({ stage: 'SOLD' }),
   },
 
   // Documents: any role of the batch's cooperative, or the Export Manager.

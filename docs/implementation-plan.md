@@ -26,6 +26,23 @@
 
 > **Alejandra Vargas (Ambassador Chapter Lead) needs to be told about a change from the SOW.** The SOW says every actor, farmers included, signs in with email and gets an invisible wallet. In practice, farmers use VoiceLedger's Telegram bot and our backend signs for them. The "A Farmer creates a batch" evidence will be a transaction signed by the farmer-agent wallet, with the `farmer_ref` in the event. It is best to tell her before handing in the evidence.
 
+**17 December 2026 meeting with Ethiopia (WHH and Hundee), reviewing the app:**
+
+- Done right after it:
+  - **Stages:** "Washing" became "Washing & fermentation" and "Drying" became "Drying & storage", both by the Industry Manager. Fermentation is no longer a stage, because the cooperatives cannot weigh coffee between washing and fermentation. The Store Keeper now only moves batches to "In transport to the union". The union goes from there straight to "Sold": "Prepared with exportable bag" was removed.
+  - **The union** is now "Keta Muduga Union".
+  - **Reset:** the contract's stages changed, so the contract is deployed again. Migration `20261217000000_pilot_stages_reset` clears the farmers, batches and integration messages recorded against the old one, and keeps users, roles, organizations and collection centers. The new contract is deployed on testnet: [`CAHWA6VA…U6RLEM`](https://stellar.expert/explorer/testnet/contract/CAHWA6VAVJFCTCV3QTEAIK3TXKD6LY4WRZTHLIALKCP72CVHWJU6RLEM), with the same admin and farmer agent. After the migration: write the roles to it (`npm run chain:sync-roles`) and import the farmer lists again. VoiceLedger links its test farmers again.
+  - **Weight fields** accept "40 kg" as well as "40": the sign button stayed disabled when the unit was typed.
+- Still open:
+  - **Handover at storage:** the Store Keeper weighs the coffee the Industry Manager brings from the drying tables and gives a receipt, and both agree on the weight. Agreed: the Store Keeper records it and the Industry Manager approves, as the farmer does with the collector. Not built yet.
+  - **"An unexpected error occurred" when signing a stage** on a WHH work laptop. It worked for Karla with the same batch and role. Likely the laptop's restrictions blocking the Cavos window; the backend now logs the cause of every 500 to confirm it.
+  - **Weight:** it can only be measured after drying, at 11.5% moisture, when the coffee goes to the store.
+  - **Farmer IDs:** use the number the cooperative assigned to each farmer (e.g. 1001). Karla sends the list.
+  - **Grading documents:** the ECX grading report goes to the cooperative, which attaches it to the batch. No stage needed.
+  - **Help contact:** add a contact (email) for questions to the help page.
+  - **Translations:** Ferdisa reviews the Afaan Oromoo and Amharic texts, and translates VoiceLedger's form from English.
+  - **Next session:** with VoiceLedger and the field team, to walk through onboarding a farmer with the bot.
+
 **December review meeting (CofiBlocks team), before showing the app to Ethiopia:**
 
 - Done right after it:
@@ -199,13 +216,12 @@ Changes from the deployed v0:
 |---|---|
 | `Delivered` | Farmer (through the farmer-agent wallet) |
 | `Received` | Collector |
-| `Washing` | Industry Manager |
-| `Fermentation` | Industry Manager (to be confirmed) |
-| `Drying` | Industry Manager |
-| `Storage` | Industry Manager or Store Keeper (to be confirmed) |
+| `Washing` ("Washing & fermentation") | Industry Manager |
+| `Drying` ("Drying & storage") | Industry Manager |
 | `InTransportToUnion` | Store Keeper |
-| `PreparedWithExportableBag` | Export Manager |
 | `Sold` | Export Manager |
+
+`Fermentation`, `Storage` and `PreparedWithExportableBag` were removed on 17 December 2026 (see the meeting notes).
 
 **Permission tests** (SOW evidence). Each case must be rejected:
 
@@ -446,7 +462,7 @@ Cuts happen in this order:
 **Week 3**
 
 - [ ] If a farmer delivers twice on the same day, does the batch number get a suffix?
-- [ ] Is Fermentation a stage of its own or part of Washing? Is Storage set by the Industry Manager or the Store Keeper?
+- [x] Is Fermentation a stage of its own or part of Washing? Is Storage set by the Industry Manager or the Store Keeper? Answered on 17 December 2026: Fermentation is part of Washing and Storage part of Drying, both by the Industry Manager.
 - [ ] Which documents are uploaded, and at which stage (receipt, certificates, sales documents)?
 - [ ] Which columns do they need in the CSV?
 

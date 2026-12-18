@@ -225,10 +225,8 @@ async function main() {
   const steps = [
     { staff: industry, stage: 'WASHING' as const, label: 'Industry Manager' },
     { staff: industry, stage: 'DRYING' as const, label: 'Industry Manager', weightKg: 18.4 },
-    { staff: store, stage: 'STORAGE' as const, label: 'Store Keeper' },
     { staff: store, stage: 'IN_TRANSPORT_TO_UNION' as const, label: 'Store Keeper' },
-    { staff: exporter, stage: 'PREPARED_WITH_EXPORTABLE_BAG' as const, label: 'Export Manager', weightKg: 18 },
-    { staff: exporter, stage: 'SOLD' as const, label: 'Export Manager' },
+    { staff: exporter, stage: 'SOLD' as const, label: 'Export Manager', weightKg: 18 },
   ];
   const batch = await prisma.batch.findUniqueOrThrow({ where: { number: batchId } });
   for (const s of steps) {

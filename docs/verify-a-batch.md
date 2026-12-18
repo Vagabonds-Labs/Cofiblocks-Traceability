@@ -24,7 +24,7 @@ stellar contract invoke --network testnet --send no \
   -- get_batch --id "02-12-2026 KK-DEMO001"
 ```
 
-The answer has the farmer's pseudonymous ID, the cooperative and collection center (numeric IDs), the weight in grams, the receipt hash, the current stage, the `history` (stage, actor, timestamp and `data_hash` of each step) and the document hashes. Stages are numbers: 0 Delivered, 1 Received, 2 Washing, 3 Fermentation, 4 Drying, 5 Storage, 6 In transport to the union, 7 Prepared with exportable bag, 8 Sold.
+The answer has the farmer's pseudonymous ID, the cooperative and collection center (numeric IDs), the weight in grams, the receipt hash, the current stage, the `history` (stage, actor, timestamp and `data_hash` of each step) and the document hashes. Stages are numbers: 0 Delivered, 1 Received, 2 Washing (and fermentation), 3 Drying (and storage), 4 In transport to the union, 5 Sold.
 
 **2. Recompute a step's hash.** Ask the cooperative for the step's record. Its hash is the SHA-256 of its *canonical JSON*: object keys sorted alphabetically, no whitespace. For example, with Node.js:
 

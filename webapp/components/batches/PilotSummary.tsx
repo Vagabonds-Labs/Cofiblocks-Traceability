@@ -27,16 +27,9 @@ const JOURNEY: {
   { key: 'waiting', stages: ['DELIVERED'] },
   {
     key: 'processing',
-    stages: ['RECEIVED', 'WASHING', 'FERMENTATION', 'DRYING'],
+    stages: ['RECEIVED', 'WASHING', 'DRYING'],
   },
-  {
-    key: 'export',
-    stages: [
-      'STORAGE',
-      'IN_TRANSPORT_TO_UNION',
-      'PREPARED_WITH_EXPORTABLE_BAG',
-    ],
-  },
+  { key: 'export', stages: ['IN_TRANSPORT_TO_UNION'] },
   { key: 'sold', stages: ['SOLD'] },
 ]
 

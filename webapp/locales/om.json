@@ -217,9 +217,9 @@
     "admin_farmers_text": "Tarree qonnaan bultoota waldaa hojii gamtaa tokkoo tokkoo olkaa'aatii galmee isaanii bot keessatti hordofaa.",
     "open": "Bani",
     "tasks_COLLECTOR": "Geejjibaa galmeessi, mirkaneessa qonnaan bulaa hordofii fudhannaa wiirtuu keetii xumuri.",
-    "tasks_INDUSTRY_MANAGER": "Baachiiwwan waldaa keetii dhiquu, bukeessuu fi gogsuu keessa dabarsi, sanadoota maxxansi.",
-    "tasks_STORE_KEEPER": "Kuusaa fi ergaa gara gamtaatti galmeessi.",
-    "tasks_EXPORT_MANAGER": "Baachiiwwan alergiif qopheessi, akka gurguramanitti galmeessi.",
+    "tasks_INDUSTRY_MANAGER": "Baachiiwwan waldaa keetii dhiquu fi bukeessuu, akkasumas gogsuu fi kuusuu keessa dabarsi, sanadoota maxxansi.",
+    "tasks_STORE_KEEPER": "Ergaa gara gamtaatti galmeessi.",
+    "tasks_EXPORT_MANAGER": "Baachiiwwan akka gurguramanitti galmeessi.",
     "tasks_COMMITTEE_MEMBER": "Baachiiwwan waldaa keetii hordofi, fuula baachii tokkoon tokkoo irraa sanadoota maxxansi.",
     "tasks_admin": "Fayyadamtoota, ga'eewwan fi tarree qonnaan bultootaa bulchi.",
     "overview_title": "Ilaalcha waliigalaa pilootii"
@@ -249,17 +249,12 @@
         "week": 3
       },
       {
-        "title": "Gogsuu",
-        "text": "Gogsuu galmeessi.",
+        "title": "Gogsuu fi kuusaa",
+        "text": "Gogsuu fi kuusaa galmeessi.",
         "week": 3
       }
     ],
     "STORE_KEEPER": [
-      {
-        "title": "Kuusaa",
-        "text": "Kuusaa galmeessi.",
-        "week": 3
-      },
       {
         "title": "Geejjiba gara Waldaa Gamtaatti",
         "text": "Bachiiwwan gara Waldaa Gamtaatti ergi.",
@@ -268,8 +263,8 @@
     ],
     "EXPORT_MANAGER": [
       {
-        "title": "Qopheessuu fi gurguruu",
-        "text": "Bachiiwwan qophaa'an fi gurguraman mallatteessi.",
+        "title": "Gurguruu",
+        "text": "Bachiiwwan gurguraman mallatteessi.",
         "week": 3
       },
       {
@@ -380,12 +375,9 @@
   "stages": {
     "DELIVERED": "Galfame",
     "RECEIVED": "Fudhatame",
-    "WASHING": "Miciramaa",
-    "FERMENTATION": "Bulbulaa",
-    "DRYING": "Gogsuu",
-    "STORAGE": "Kuusaa",
+    "WASHING": "Miciramaa fi bulbulaa",
+    "DRYING": "Gogsuu fi kuusaa",
     "IN_TRANSPORT_TO_UNION": "Gara Waldaa Gamtaatti geejjibamaa jira",
-    "PREPARED_WITH_EXPORTABLE_BAG": "Qorqoorroo alergii keessatti qophaa'e",
     "SOLD": "Gurgurame"
   },
   "batches": {
@@ -410,12 +402,9 @@
     "stage_short": {
       "DELIVERED": "Galfame",
       "RECEIVED": "Fudhatame",
-      "WASHING": "Miciramaa",
-      "FERMENTATION": "Bulbulaa",
-      "DRYING": "Gogsuu",
-      "STORAGE": "Kuufame",
+      "WASHING": "Miciramaa fi bulbulaa",
+      "DRYING": "Gogsuu fi kuusaa",
       "IN_TRANSPORT_TO_UNION": "Geejjiba irra",
-      "PREPARED_WITH_EXPORTABLE_BAG": "Qophaa'e",
       "SOLD": "Gurgurame"
     },
     "filter_coop": "Waldaa",
@@ -615,7 +604,7 @@
       "title": "Gara sadarkaa itti aanutti dabarsi",
       "stage_label": "Sadarkaa",
       "weight_label": "Ulfaatina sadarkaa kana booda (filannoo)",
-      "weight_hint": "Fakkeenyaaf, gogsuu ykn kiisii booda.",
+      "weight_hint": "Fakkeenyaaf, gogsuu booda.",
       "notes_label": "Yaadannoo (filannoo)",
       "immutable_hint": "Sadarkaan tokkoon tokkoon Stellar irratti al tokko qofa galmaa'a, deebisuun hin danda'amu.",
       "submit": "Mallatteessii galmeessi",
@@ -673,7 +662,7 @@
     "q_delivery": "Dhiyeessiin akkamitti galmaa’a?",
     "a_delivery": "1. Walitti qabaan qonnaan bulaa, buufata walitti qabaa fi ulfaatina galmeessa.\n2. Qonnaan bulaan bootii Telegram irratti mirkaneessa. Yeroo sana qofa baachiin uumama.\n3. Walitti qabaan simannaa suuraa nagahee wajjin galmeessa.",
     "q_stages": "Baachii gara sadarkaa itti aanutti eenyutu dabarsa?",
-    "a_stages": "• Industry Manager: dhiquu, bukeessuu, gogsuu fi kuusuu.\n• Store Keeper: gara yuuniyeeniitti geejjibuu.\n• Export Manager: alergiif qophaa’e fi gurgurame.\nFuulli jalqabaa kee baachiiwwan si eeggatan agarsiisa.",
+    "a_stages": "• Industry Manager: dhiquu fi bukeessuu, gogsuu fi kuusuu.\n• Store Keeper: gara yuuniyeeniitti geejjibuu.\n• Export Manager: gurgurame.\nFuulli jalqabaa kee baachiiwwan si eeggatan agarsiisa.",
     "q_approve": "Foddaan akkan mirkaneessu na gaafatu maali?",
     "a_approve": "Cavos irraa dhufa, tajaajila herrega kee eegu. Tarkaanfiin ati galmeessitu hundi achitti mirkanaa’a, homaa si hin baasisu. Amma foddaan sun Afaan Ingiliffaa qofaan jira.",
     "q_cost": "Wanta tokko nan kaffalaa? XLM maali?",

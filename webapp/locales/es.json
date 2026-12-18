@@ -217,9 +217,9 @@
     "admin_farmers_text": "Sube la lista de caficultores de cada cooperativa y sigue su registro en el bot.",
     "open": "Abrir",
     "tasks_COLLECTOR": "Registra entregas, sigue las confirmaciones de los productores y finaliza las recepciones de tu centro.",
-    "tasks_INDUSTRY_MANAGER": "Pasa los lotes de tu cooperativa por lavado, fermentación y secado, y adjunta documentos.",
-    "tasks_STORE_KEEPER": "Registra el almacenamiento y el envío a la unión.",
-    "tasks_EXPORT_MANAGER": "Prepara los lotes para exportar y regístralos como vendidos.",
+    "tasks_INDUSTRY_MANAGER": "Pasa los lotes de tu cooperativa por lavado y fermentación, y por secado y almacenamiento, y adjunta documentos.",
+    "tasks_STORE_KEEPER": "Registra el envío a la unión.",
+    "tasks_EXPORT_MANAGER": "Registra los lotes como vendidos.",
     "tasks_COMMITTEE_MEMBER": "Sigue los lotes de tu cooperativa y adjunta documentos desde la página de cada lote.",
     "tasks_admin": "Administra usuarios, roles y las listas de caficultores.",
     "overview_title": "Panorama del piloto"
@@ -249,17 +249,12 @@
         "week": 3
       },
       {
-        "title": "Secado",
-        "text": "Registrar el secado.",
+        "title": "Secado y almacenamiento",
+        "text": "Registrar el secado y almacenamiento.",
         "week": 3
       }
     ],
     "STORE_KEEPER": [
-      {
-        "title": "Almacenamiento",
-        "text": "Registrar el almacenamiento.",
-        "week": 3
-      },
       {
         "title": "Transporte a la unión",
         "text": "Despachar lotes a la unión.",
@@ -268,8 +263,8 @@
     ],
     "EXPORT_MANAGER": [
       {
-        "title": "Preparar y vender",
-        "text": "Marcar lotes preparados con saco de exportación y vendidos.",
+        "title": "Vender",
+        "text": "Marcar lotes como vendidos.",
         "week": 3
       },
       {
@@ -380,12 +375,9 @@
   "stages": {
     "DELIVERED": "Entregado",
     "RECEIVED": "Recibido",
-    "WASHING": "Lavado",
-    "FERMENTATION": "Fermentación",
-    "DRYING": "Secado",
-    "STORAGE": "Almacenamiento",
+    "WASHING": "Lavado y fermentación",
+    "DRYING": "Secado y almacenamiento",
     "IN_TRANSPORT_TO_UNION": "En transporte a la unión",
-    "PREPARED_WITH_EXPORTABLE_BAG": "Preparado con saco de exportación",
     "SOLD": "Vendido"
   },
   "batches": {
@@ -410,12 +402,9 @@
     "stage_short": {
       "DELIVERED": "Entregado",
       "RECEIVED": "Recibido",
-      "WASHING": "Lavado",
-      "FERMENTATION": "Fermentación",
-      "DRYING": "Secado",
-      "STORAGE": "Almacenado",
+      "WASHING": "Lavado y fermentación",
+      "DRYING": "Secado y almacenamiento",
       "IN_TRANSPORT_TO_UNION": "En transporte",
-      "PREPARED_WITH_EXPORTABLE_BAG": "Preparado",
       "SOLD": "Vendido"
     },
     "filter_coop": "Cooperativa",
@@ -615,7 +604,7 @@
       "title": "Pasar a la siguiente etapa",
       "stage_label": "Etapa",
       "weight_label": "Peso después de esta etapa (opcional)",
-      "weight_hint": "Por ejemplo, después del secado o del ensacado.",
+      "weight_hint": "Por ejemplo, después del secado.",
       "notes_label": "Notas (opcional)",
       "immutable_hint": "Cada etapa se registra una sola vez en Stellar y no se puede deshacer.",
       "submit": "Firmar y registrar",
@@ -673,7 +662,7 @@
     "q_delivery": "¿Cómo se registra una entrega?",
     "a_delivery": "1. El recolector registra el caficultor, el centro de acopio y el peso.\n2. El caficultor la confirma en el bot de Telegram. Solo entonces se crea el lote.\n3. El recolector registra la recepción con una foto del recibo.",
     "q_stages": "¿Quién pasa un lote a la siguiente etapa?",
-    "a_stages": "• Industry Manager: lavado, fermentación, secado y almacenamiento.\n• Store Keeper: transporte a la unión.\n• Export Manager: preparado para exportar y vendido.\nTu página de inicio muestra los lotes que esperan por ti.",
+    "a_stages": "• Industry Manager: lavado y fermentación, y secado y almacenamiento.\n• Store Keeper: transporte a la unión.\n• Export Manager: vendido.\nTu página de inicio muestra los lotes que esperan por ti.",
     "q_approve": "¿Qué es la ventana que me pide aprobar?",
     "a_approve": "Viene de Cavos, el servicio que protege tu cuenta. Cada paso que registras se aprueba ahí y no te cuesta nada. Por ahora esa ventana solo está en inglés.",
     "q_cost": "¿Pago algo? ¿Qué es XLM?",

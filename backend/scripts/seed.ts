@@ -19,7 +19,7 @@ const LOCATION = { region: 'Oromia', zone: 'Jimma', woreda: 'Gomma' };
 
 const UNION = {
   code: 'UNION',
-  name: 'Coffee Farmers Cooperative Union',
+  name: 'Keta Muduga Union',
   chainId: 100,
 };
 

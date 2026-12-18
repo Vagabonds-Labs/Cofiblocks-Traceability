@@ -8,6 +8,7 @@ import { ExplorerLink } from '@/components/trace'
 import { batchesService } from '@/services/api/batches'
 import { walletService } from '@/services/wallet/walletService'
 import type { BatchDetail, BatchStage, StageStep } from '@/types/traceability'
+import { parseKg } from '@/utils/formatting'
 
 import { DialogShell } from './DialogShell'
 import { signingError } from './signing'
@@ -42,7 +43,7 @@ export function StageDialog({
   const [result, setResult] = useState<StageStep | null>(null)
 
   const busy = step !== 'form' && step !== 'done'
-  const weightKg = weight.trim() ? Number(weight.replace(',', '.')) : null
+  const weightKg = weight.trim() ? parseKg(weight) : null
   const valid = weightKg === null || (Number.isFinite(weightKg) && weightKg > 0 && weightKg <= 5000)
 
   const submit = async () => {

@@ -24,7 +24,7 @@ describe('errorHandlerMiddleware', () => {
 
   it('logs an unexpected error with its stack, cause and request', async () => {
     const spy = vi.spyOn(logger, 'error');
-    const error = new Error('db exploded', { cause: new Error('socket closed') });
+    const error = Object.assign(new Error('db exploded'), { cause: new Error('socket closed') });
 
     const res = await request(appThrowing(error)).get('/boom?x=1');
 

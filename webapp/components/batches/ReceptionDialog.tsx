@@ -9,6 +9,7 @@ import type { ApiError } from '@/lib/api'
 import { batchesService } from '@/services/api/batches'
 import { walletService } from '@/services/wallet/walletService'
 import type { Batch, Reception } from '@/types/traceability'
+import { parseKg } from '@/utils/formatting'
 
 import { DialogShell } from './DialogShell'
 
@@ -50,7 +51,7 @@ export function ReceptionDialog({
   const [result, setResult] = useState<Reception | null>(null)
 
   const busy = step !== 'form' && step !== 'done'
-  const weightKg = Number(weight.replace(',', '.'))
+  const weightKg = parseKg(weight)
   const valid = Number.isFinite(weightKg) && weightKg > 0 && weightKg <= 5000 && !!photo
 
   useEffect(() => () => {

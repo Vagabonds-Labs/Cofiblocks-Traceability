@@ -38,11 +38,11 @@ Cooperative and union staff ── Web app ── signs ────────
 |---|---|---|
 | Farmer | Telegram bot with voice, built by [VoiceLedger](#partners) | Is linked once by a project facilitator, signs the EUDR consent, adds their farm, confirms each delivery the Collector records and asks where their coffee is. |
 | Coffee Collector (collection center) | Web app | Records each delivery (the farmer confirms it in the bot), then signs its weight and receipt. |
-| Industry Manager and Store Keeper | Web app | Move the batch through washing, fermentation, drying, storage and transport to the union. |
+| Industry Manager and Store Keeper | Web app | Move the batch through washing & fermentation, drying & storage, and transport to the union. |
 | Export Manager (union) | Web app | Records quality, export preparation and the sale. Produces reports. |
 | Admin | Web app | Assigns roles and uploads each cooperative's farmer list. |
 
-**Batch stages:** Delivered → Received (weight and receipt) → Washing → Fermentation → Drying → Storage → In transport to the union → Prepared with exportable bag → Sold.
+**Batch stages:** Delivered → Received (weight and receipt) → Washing & fermentation → Drying & storage → In transport to the union → Sold.
 
 **What goes on chain and what does not:**
 

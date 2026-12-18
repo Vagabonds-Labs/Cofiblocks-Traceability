@@ -217,9 +217,9 @@
     "admin_farmers_text": "Upload the farmer list of each cooperative and follow their registration in the bot.",
     "open": "Open",
     "tasks_COLLECTOR": "Record deliveries, follow farmer confirmations and finalize receptions at your center.",
-    "tasks_INDUSTRY_MANAGER": "Move your cooperative's batches through washing, fermentation and drying, and attach documents.",
-    "tasks_STORE_KEEPER": "Record storage and the shipment to the union.",
-    "tasks_EXPORT_MANAGER": "Prepare batches for export and record them as sold.",
+    "tasks_INDUSTRY_MANAGER": "Move your cooperative's batches through washing & fermentation and drying & storage, and attach documents.",
+    "tasks_STORE_KEEPER": "Record the shipment to the union.",
+    "tasks_EXPORT_MANAGER": "Record batches as sold.",
     "tasks_COMMITTEE_MEMBER": "Follow your cooperative's batches and attach documents from each batch page.",
     "tasks_admin": "Manage users, roles and the farmer lists.",
     "overview_title": "Pilot overview"
@@ -244,22 +244,17 @@
     "COMMITTEE_MEMBER": [],
     "INDUSTRY_MANAGER": [
       {
-        "title": "Washing and fermentation",
-        "text": "Move batches to washing and fermentation.",
+        "title": "Washing & fermentation",
+        "text": "Move batches to washing & fermentation.",
         "week": 3
       },
       {
-        "title": "Drying",
-        "text": "Record drying.",
+        "title": "Drying & storage",
+        "text": "Record drying & storage.",
         "week": 3
       }
     ],
     "STORE_KEEPER": [
-      {
-        "title": "Storage",
-        "text": "Record storage.",
-        "week": 3
-      },
       {
         "title": "Transport to the union",
         "text": "Dispatch batches to the union.",
@@ -268,8 +263,8 @@
     ],
     "EXPORT_MANAGER": [
       {
-        "title": "Prepare and sell",
-        "text": "Mark batches prepared with exportable bag and sold.",
+        "title": "Sell",
+        "text": "Mark batches as sold.",
         "week": 3
       },
       {
@@ -380,12 +375,9 @@
   "stages": {
     "DELIVERED": "Delivered",
     "RECEIVED": "Received",
-    "WASHING": "Washing",
-    "FERMENTATION": "Fermentation",
-    "DRYING": "Drying",
-    "STORAGE": "Storage",
+    "WASHING": "Washing & fermentation",
+    "DRYING": "Drying & storage",
     "IN_TRANSPORT_TO_UNION": "In transport to the union",
-    "PREPARED_WITH_EXPORTABLE_BAG": "Prepared with exportable bag",
     "SOLD": "Sold"
   },
   "batches": {
@@ -410,12 +402,9 @@
     "stage_short": {
       "DELIVERED": "Delivered",
       "RECEIVED": "Received",
-      "WASHING": "Washing",
-      "FERMENTATION": "Fermentation",
-      "DRYING": "Drying",
-      "STORAGE": "Storage",
+      "WASHING": "Washing & fermentation",
+      "DRYING": "Drying & storage",
       "IN_TRANSPORT_TO_UNION": "In transport",
-      "PREPARED_WITH_EXPORTABLE_BAG": "Prepared",
       "SOLD": "Sold"
     },
     "filter_coop": "Cooperative",
@@ -615,7 +604,7 @@
       "title": "Move to the next stage",
       "stage_label": "Stage",
       "weight_label": "Weight after this stage (optional)",
-      "weight_hint": "For example, after drying or bagging.",
+      "weight_hint": "For example, after drying.",
       "notes_label": "Notes (optional)",
       "immutable_hint": "Each stage is recorded once on Stellar and cannot be undone.",
       "submit": "Sign and record",
@@ -673,7 +662,7 @@
     "q_delivery": "How is a delivery recorded?",
     "a_delivery": "1. The collector records the farmer, the collection center and the weight.\n2. The farmer confirms it in the Telegram bot. Only then is the batch created.\n3. The collector records the reception with a photo of the receipt.",
     "q_stages": "Who moves a batch to the next stage?",
-    "a_stages": "• Industry Manager: washing, fermentation, drying and storage.\n• Store Keeper: transport to the union.\n• Export Manager: prepared for export and sold.\nYour home page lists the batches waiting for you.",
+    "a_stages": "• Industry Manager: washing & fermentation, and drying & storage.\n• Store Keeper: transport to the union.\n• Export Manager: sold.\nYour home page lists the batches waiting for you.",
     "q_approve": "What is the window that asks me to approve?",
     "a_approve": "It comes from Cavos, the service that keeps your account safe. Each step you record is approved there, and it costs you nothing. For now that window is only in English.",
     "q_cost": "Do I pay anything? What is XLM?",

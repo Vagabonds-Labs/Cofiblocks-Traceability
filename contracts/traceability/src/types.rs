@@ -25,24 +25,19 @@ pub enum Stage {
     Delivered = 0,
     /// The Collector recorded the weight and the receipt.
     Received = 1,
+    /// Washing and fermentation, which happen together.
     Washing = 2,
-    Fermentation = 3,
-    Drying = 4,
-    Storage = 5,
-    InTransportToUnion = 6,
-    PreparedWithExportableBag = 7,
-    Sold = 8,
+    /// Drying and storage at the cooperative.
+    Drying = 3,
+    InTransportToUnion = 4,
+    Sold = 5,
 }
 
 impl Stage {
-    /// `true` if `self` can come right after `previous`.
-    ///
-    /// The only stage that can be skipped is `Fermentation`: the pilot PDF
-    /// names it in one list but not in the other, so it stays optional until
-    /// Ethiopia confirms.
+    /// `true` if `self` can come right after `previous`: stages advance one
+    /// at a time.
     pub fn can_follow(self, previous: Stage) -> bool {
-        let next = previous as u32 + 1;
-        self as u32 == next || (previous == Stage::Washing && self == Stage::Drying)
+        self as u32 == previous as u32 + 1
     }
 
     /// `true` if `role` can move a batch to this stage with `advance_stage`.
@@ -53,10 +48,9 @@ impl Stage {
     pub fn allows(self, role: Role) -> bool {
         match self {
             Stage::Delivered | Stage::Received => false,
-            Stage::Washing | Stage::Fermentation | Stage::Drying => role == Role::IndustryManager,
-            Stage::Storage => role == Role::IndustryManager || role == Role::StoreKeeper,
+            Stage::Washing | Stage::Drying => role == Role::IndustryManager,
             Stage::InTransportToUnion => role == Role::StoreKeeper,
-            Stage::PreparedWithExportableBag | Stage::Sold => role == Role::ExportManager,
+            Stage::Sold => role == Role::ExportManager,
         }
     }
 }

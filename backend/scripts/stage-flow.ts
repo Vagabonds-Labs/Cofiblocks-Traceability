@@ -8,10 +8,10 @@
  *
  * 1. Rejections: a Store Keeper tries Washing, an Industry Manager of
  *    another cooperative tries it, nobody can skip or repeat a stage.
- * 2. Industry Manager: Washing → Drying (Fermentation skipped). Sending the
- *    same signed transaction again returns the same step.
- * 3. Store Keeper: Storage → In transport to union.
- * 4. Export Manager (union): Prepared with exportable bag → Sold.
+ * 2. Industry Manager: Washing & fermentation → Drying & storage. Sending
+ *    the same signed transaction again returns the same step.
+ * 3. Store Keeper: In transport to union.
+ * 4. Export Manager (union): Sold.
  * 5. Documents: the Industry Manager and the Export Manager each attach one;
  *    the same file twice is refused; the download matches its hash.
  * 6. "Verified on Stellar", the CSV export and the `batch.updated` webhooks.
@@ -95,12 +95,10 @@ async function main() {
   await advance(industry, batch.id, 'DRYING', { weightKg: 18.4, notes: 'Dried on raised beds' });
 
   console.log('\n3. Store Keeper');
-  await advance(store, batch.id, 'STORAGE');
   await advance(store, batch.id, 'IN_TRANSPORT_TO_UNION');
 
   console.log('\n4. Export Manager');
-  await advance(exporter, batch.id, 'PREPARED_WITH_EXPORTABLE_BAG', { weightKg: 18 });
-  await advance(exporter, batch.id, 'SOLD');
+  await advance(exporter, batch.id, 'SOLD', { weightKg: 18 });
   await rejects(() => StagesService.prepareStage(exporter.user.id, { batchId: batch.id, stage: 'SOLD' }), 'INVALID_TRANSITION', 'Nothing after Sold');
 
   console.log('\n5. Documents');

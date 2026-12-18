@@ -64,12 +64,11 @@ contracts/
 |---|---|---|
 | `Delivered` | `create_batch` | farmer agent |
 | `Received` | `record_reception` | `Collector` |
-| `Washing`, `Fermentation`, `Drying` | `advance_stage` | `IndustryManager` |
-| `Storage` | `advance_stage` | `IndustryManager` or `StoreKeeper` |
+| `Washing` (washing & fermentation), `Drying` (drying & storage) | `advance_stage` | `IndustryManager` |
 | `InTransportToUnion` | `advance_stage` | `StoreKeeper` |
-| `PreparedWithExportableBag`, `Sold` | `advance_stage` | `ExportManager` |
+| `Sold` | `advance_stage` | `ExportManager` |
 
-- Stages advance one at a time. The only one that can be skipped is `Fermentation` (Washing → Drying), until Ethiopia confirms whether it is a stage of its own.
+- Stages advance one at a time, in the order above.
 - A cooperative's staff can only act on that cooperative's batches. The Export Manager works at union level and can act on anyone's batches.
 - `CommitteeMember` does not move batches (they set daily prices, which are stored off chain), but can attach documents.
 - Each account has a single role.
